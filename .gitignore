@@ -1,0 +1,16 @@
+# Next.js build
+.next/
+out/
+node_modules/
+.env*
+*.log
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Keep these tracked:
+# index.html, CNAME, public/, deploy.sh
