@@ -304,7 +304,8 @@ nav.scrolled .nav-links a.active{color:#E02020}
 .filter-btn.active{background:var(--lime);color:#fff;border-color:transparent}
 
 /* ── Testimonials ───────────────────────────────────────────── */
-.testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.testi-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.testi-grid{grid-template-columns:1fr}}
 .testi-card{background:var(--s1);border-radius:var(--r);padding:26px;border:1px solid var(--border);transition:border-color .25s}
 .testi-card:hover{border-color:var(--lime-b)}
@@ -314,6 +315,12 @@ nav.scrolled .nav-links a.active{color:#E02020}
 .testi-name{font-size:14px;font-weight:600;color:#fff}
 .testi-level{font-size:11px;color:var(--lime);font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 .testi-since{font-size:11px;color:var(--faint)}
+.google-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:100px;padding:10px 18px;text-decoration:none;transition:background .2s}
+.google-badge:hover{background:rgba(255,255,255,.1)}
+.gbadge-score{font-size:16px;font-weight:700;color:#fff}
+.gbadge-stars{color:#FBBC05;font-size:14px;letter-spacing:1px}
+.gbadge-count{font-size:12px;color:rgba(255,255,255,.55)}
+.gbadge-arrow{font-size:14px;color:rgba(255,255,255,.4)}
 
 /* ── FAQ ────────────────────────────────────────────────────── */
 #faq{background:var(--s1)}
@@ -882,14 +889,52 @@ footer{background:var(--white);padding:60px 0 28px;border-top:1px solid rgba(11,
 <section id="testimonials" class="section-pad" style="background:var(--s1)">
   <div class="container">
     <div class="section-header">
-      <span class="tag reveal">Depoimentos</span>
-      <h2 class="display section-title reveal reveal-d1">QUEM JOGA,<br>NÃO PARA.</h2>
+      <span class="tag reveal">Avaliações Google</span>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:12px">
+        <h2 class="display section-title reveal reveal-d1">QUEM JOGA,<br>NÃO PARA.</h2>
+        <a href="https://www.google.com/maps/place/Air+Pickleball+Academy/@-23.6145794,-46.6300375,17z/data=!4m8!3m7!1s0x94ce5bf71d41558f:0x7de5f935c29cacc8!8m2!3d-23.6145794!4d-46.6300375!9m1!1b1!16s%2Fg%2F11yd1jwzj6" target="_blank" rel="noopener" class="google-badge reveal reveal-d2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21.805 10.023H12v3.977h5.618C17.218 15.634 15.273 17 12 17c-3.314 0-6-2.686-6-6s2.686-6 6-6c1.519 0 2.897.561 3.95 1.476l2.828-2.828C17.228 2.418 14.771 1.5 12 1.5 6.753 1.5 2.5 5.753 2.5 11S6.753 20.5 12 20.5c5.247 0 9.5-4.253 9.5-9.5 0-.663-.069-1.31-.195-1.977z" fill="#4285F4"/><path d="M3.654 6.955l3.283 2.408C7.69 7.414 9.698 6 12 6c1.519 0 2.897.561 3.95 1.476l2.828-2.828C17.228 2.418 14.771 1.5 12 1.5c-3.717 0-6.934 2.016-8.346 4.955z" fill="#EA4335"/><path d="M12 20.5c2.771 0 5.228-.918 7.096-2.476l-3.282-2.683C14.713 16.418 13.432 17 12 17c-3.273 0-5.218-1.366-5.618-3h-3.49v2.828C4.3 18.72 7.9 20.5 12 20.5z" fill="#34A853"/><path d="M21.805 10.023H12v3.977h5.618c-.19.978-.762 1.822-1.516 2.364l3.282 2.683C20.837 17.63 21.805 15 21.805 10.023z" fill="#FBBC05"/></svg>
+          <span class="gbadge-score">5,0</span>
+          <span class="gbadge-stars">★★★★★</span>
+          <span class="gbadge-count">26 avaliações</span>
+          <span class="gbadge-arrow">↗</span>
+        </a>
+      </div>
     </div>
     <div class="testi-grid">
-      <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><p class="testi-text">"A AIR transformou meu jogo em 3 meses. A qualidade das quadras, o nível dos instrutores e a metodologia são incomparáveis. Simplesmente o melhor."</p><div class="testi-footer"><div><div class="testi-name">Fernanda Lima</div><div class="testi-level">Alta Performance</div></div><div class="testi-since">Desde 2026</div></div></div>
-      <div class="testi-card reveal reveal-d1"><div class="testi-stars">★★★★★</div><p class="testi-text">"Vim sem experiência nenhuma e em 6 meses já estava competindo. O sistema de aulas é muito bem estruturado e os professores são excepcionais."</p><div class="testi-footer"><div><div class="testi-name">Marcos Andrade</div><div class="testi-level">Intermediário</div></div><div class="testi-since">Desde 2026</div></div></div>
-      <div class="testi-card reveal reveal-d2"><div class="testi-stars">★★★★★</div><p class="testi-text">"A validade de 60 dias é perfeita para quem tem uma rotina corrida. Nunca perco aula por trabalho e ainda tenho day use de bônus no pacote."</p><div class="testi-footer"><div><div class="testi-name">Carolina Neves</div><div class="testi-level">Grupo Fechado</div></div><div class="testi-since">Desde 2026</div></div></div>
-      <div class="testi-card reveal reveal-d3"><div class="testi-stars">★★★★★</div><p class="testi-text">"Fiz a aula teste por R$ 25 e já sai matriculado no OPEN. Ambiente incrível, o Alexsander e a equipe são extremamente qualificados."</p><div class="testi-footer"><div><div class="testi-name">Pedro Costa</div><div class="testi-level">OPEN</div></div><div class="testi-since">Desde 2026</div></div></div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"A melhor aula de pickleball! O espaço é ótimo e os professores (especialmente o Alex e o Alê) são extremamente didáticos, atenciosos e pacientes com quem está começando. O método é eficiente e a evolução é rápida. Recomendo muito!"</p>
+        <div class="testi-footer"><div><div class="testi-name">Sérgio Bonomi Jr</div><div class="testi-level">Local Guide · 12 avaliações</div></div><div class="testi-since">1 mês atrás</div></div>
+      </div>
+      <div class="testi-card reveal reveal-d1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Treinar na Air é top demais! 🚀 Eu e meu filho de 13 anos estamos há quase 1 ano na escola e nossa evolução nesse tempo foi incrível. Os professores Alex e Alê são feras demais nas aulas!"</p>
+        <div class="testi-footer"><div><div class="testi-name">Rodrigo Silva</div><div class="testi-level">7 avaliações</div></div><div class="testi-since">1 mês atrás</div></div>
+      </div>
+      <div class="testi-card reveal reveal-d2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Alex é um ótimo professor. Tem didática, paciência e profissionalismo. Em casa somos 3 alunos que gostamos muito das aulas dele e de estar lá aprendendo. Ensina fundamentos, corrige sempre de forma educada. Ama o que faz."</p>
+        <div class="testi-footer"><div><div class="testi-name">Cassia Fassina</div><div class="testi-level">Local Guide · 21 avaliações</div></div><div class="testi-since">1 ano atrás</div></div>
+      </div>
+      <div class="testi-card reveal reveal-d3">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"A Air Pickleball é um lugar que recomendo muito! As aulas são excelentes, e os professores Ale e Alex são muito bons, atenciosos e estão sempre dispostos a ajudar na evolução dos alunos."</p>
+        <div class="testi-footer"><div><div class="testi-name">Hélvio Nunes</div><div class="testi-level">2 avaliações</div></div><div class="testi-since">4 semanas atrás</div></div>
+      </div>
+      <div class="testi-card reveal reveal-d1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"O espaço e o professor são incríveis! O clube tem uma estrutura bem boa e o Alex é muito didático e solícito! Conseguimos ver claramente como ele ama o que faz, a aula é sempre muito boa!"</p>
+        <div class="testi-footer"><div><div class="testi-name">Aline Frutuoso</div><div class="testi-level">11 avaliações · 3 fotos</div></div><div class="testi-since">1 ano atrás</div></div>
+      </div>
+      <div class="testi-card reveal reveal-d2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"A melhor aula de pickeball de São Paulo. Professor atencioso e muito competente. Recomendo muito!"</p>
+        <div class="testi-footer"><div><div class="testi-name">Roberta Camilo</div><div class="testi-level">7 avaliações</div></div><div class="testi-since">6 meses atrás</div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <a href="https://www.google.com/maps/place/Air+Pickleball+Academy/@-23.6145794,-46.6300375,17z/data=!4m8!3m7!1s0x94ce5bf71d41558f:0x7de5f935c29cacc8!8m2!3d-23.6145794!4d-46.6300375!9m1!1b1!16s%2Fg%2F11yd1jwzj6" target="_blank" rel="noopener" class="btn-ghost reveal">Ver todas as avaliações no Google ↗</a>
     </div>
   </div>
 </section>
