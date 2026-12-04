@@ -482,7 +482,7 @@ footer{background:var(--white);padding:60px 0 28px;border-top:1px solid rgba(11,
     <a href="#planos">Planos</a>
     <a href="#facility">Quadras</a>
     <a href="#coaches">Instrutores</a>
-    <a href="#calendar-preview">Calendário</a>
+    <a href="#day-use">Day Use</a>
     <a href="#faq">FAQ</a>
   </div>
   <a href="#cta" class="nav-cta">Matricule-se ↗</a>
@@ -495,7 +495,7 @@ footer{background:var(--white);padding:60px 0 28px;border-top:1px solid rgba(11,
   <a href="#planos" class="mob-link">Planos</a>
   <a href="#facility" class="mob-link">Quadras</a>
   <a href="#coaches" class="mob-link">Instrutores</a>
-  <a href="#calendar-preview" class="mob-link">Calendário</a>
+  <a href="#day-use" class="mob-link">Day Use</a>
   <a href="#faq" class="mob-link">FAQ</a>
   <a href="https://wa.me/5511910148889?text=Olá! Quero saber sobre as aulas da Air Pickleball." target="_blank" class="mob-cta">Matricule-se ↗</a>
 </div>
@@ -527,7 +527,7 @@ footer{background:var(--white);padding:60px 0 28px;border-top:1px solid rgba(11,
         Começar Agora
         <svg class="icon" viewBox="0 0 24 24" style="stroke:none;fill:#fff"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
       </a>
-      <a href="#calendar-preview" class="btn-ghost">Ver Turmas</a>
+      <a href="#day-use" class="btn-ghost">Day Use ↗</a>
     </div>
     <div class="hero-stats reveal visible reveal-d3">
       <div><div class="hero-stat-val">4</div><div class="hero-stat-label">Quadras Oficiais</div></div>
@@ -865,7 +865,7 @@ footer{background:var(--white);padding:60px 0 28px;border-top:1px solid rgba(11,
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════ CALENDAR ═ -->
+<!-- ═══════════════════════════════════════ CALENDAR ═ (desativado temporariamente)
 <section id="calendar-preview" class="section-pad">
   <div class="container">
     <div class="cal-header-row reveal">
@@ -884,6 +884,176 @@ footer{background:var(--white);padding:60px 0 28px;border-top:1px solid rgba(11,
     </div>
     <div class="days-row reveal" id="daysRow"></div>
     <div class="class-slots reveal" id="classSlots"></div>
+  </div>
+</section> -->
+
+<!-- ═══════════════════════════════════════ DAY USE ═ -->
+<section id="day-use" class="section-pad" style="background:var(--s1);overflow:hidden;position:relative">
+
+  <div style="pointer-events:none;position:absolute;top:-120px;right:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(34,85,204,.18) 0%,transparent 70%);filter:blur(40px)"></div>
+  <div style="pointer-events:none;position:absolute;bottom:-80px;left:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(224,32,32,.12) 0%,transparent 70%);filter:blur(40px)"></div>
+
+  <div class="container" style="position:relative;z-index:1">
+
+    <div class="section-header" style="margin-bottom:clamp(40px,6vh,72px)">
+      <span class="tag reveal">Jogue sem mensalidade</span>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:12px">
+        <h2 class="display section-title reveal reveal-d1">DAY USE —<br><span style="color:var(--red)">JOGUE HOJE.</span></h2>
+        <p class="section-desc reveal reveal-d2">Sem matrícula, sem mensalidade. Escolha seu nível, reserve uma quadra e divirta-se. Simples assim.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:clamp(32px,5vh,56px)" class="reveal">
+
+      <div style="background:linear-gradient(135deg,var(--blue) 0%,#1a3fa0 100%);border-radius:var(--r);padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;min-height:200px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:-30px;right:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.06)"></div>
+        <div style="position:absolute;bottom:-50px;left:-20px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.04)"></div>
+        <div style="position:relative;z-index:1">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:12px">Valor único por sessão</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,7rem);color:#fff;line-height:1">R$ 60</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.65);margin-top:4px">por pessoa · por sessão</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:24px;position:relative;z-index:1">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--lime);flex-shrink:0"></div>
+          <span style="font-size:12px;color:rgba(255,255,255,.7)">Quadras separadas por nível</span>
+        </div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,rgba(224,32,32,.15) 0%,rgba(224,32,32,.05) 100%);border:1px solid rgba(224,32,32,.3);border-radius:var(--r);padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(224,32,32,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px">📡</div>
+          <div>
+            <div style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:4px">Programação dinâmica</div>
+            <div style="font-size:13px;color:var(--faint);line-height:1.6">Os horários e dias de Day Use mudam com frequência. Sempre confira as informações mais recentes!</div>
+          </div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:16px;display:flex;flex-direction:column;gap:10px">
+          <a href="https://www.instagram.com/airpickleballacademy" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;text-decoration:none;padding:10px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;transition:border-color .2s" onmouseover="this.style.borderColor='rgba(255,255,255,.25)'" onmouseout="this.style.borderColor='rgba(255,255,255,.1)'">
+            <span style="font-size:16px">📸</span>
+            <span style="font-size:12px;font-weight:600;color:#fff">@airpickleballacademy</span>
+            <span style="font-size:11px;color:var(--faint);margin-left:auto">Instagram ↗</span>
+          </a>
+          <a href="https://wa.me/5511910148889?text=Olá! Quero informações sobre o Day Use da Air Pickleball." target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;text-decoration:none;padding:10px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;transition:border-color .2s" onmouseover="this.style.borderColor='rgba(255,255,255,.25)'" onmouseout="this.style.borderColor='rgba(255,255,255,.1)'">
+            <span style="font-size:16px">💬</span>
+            <span style="font-size:12px;font-weight:600;color:#fff">WhatsApp</span>
+            <span style="font-size:11px;color:var(--faint);margin-left:auto">(11) 91014-8889 ↗</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="reveal" style="margin-bottom:clamp(32px,5vh,56px)">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+        <div style="width:4px;height:28px;background:var(--red);border-radius:4px"></div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);color:#fff;letter-spacing:.04em">PROGRAMAÇÃO ATUAL</h3>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);background:rgba(224,32,32,.12);border:1px solid rgba(224,32,32,.25);padding:4px 10px;border-radius:100px">Sujeito a alteração</div>
+      </div>
+      <div style="display:grid;gap:12px">
+
+        <div style="display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:clamp(16px,3vw,24px);transition:border-color .2s" onmouseover="this.style.borderColor='rgba(34,85,204,.4)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="text-align:center;min-width:70px">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;line-height:1">QUI</div>
+            <div style="font-size:10px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase">Quinta</div>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:4px">17h às 22h</div>
+            <div style="font-size:12px;color:var(--faint)">1 quadra disponível</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">
+            <span style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(100,220,120,.12);border:1px solid rgba(100,220,120,.25);color:#7de89c">Iniciante</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(34,85,204,.18);border:1px solid rgba(34,85,204,.35);color:#7aabff">Intermediário</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(224,32,32,.15);border:1px solid rgba(224,32,32,.3);color:#ff8080">Avançado</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:clamp(16px,3vw,24px);transition:border-color .2s" onmouseover="this.style.borderColor='rgba(34,85,204,.4)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="text-align:center;min-width:70px">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;line-height:1">SEX</div>
+            <div style="font-size:10px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase">Sexta</div>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:4px">19h às 22h</div>
+            <div style="font-size:12px;color:var(--faint)">Todas as quadras</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">
+            <span style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(100,220,120,.12);border:1px solid rgba(100,220,120,.25);color:#7de89c">Iniciante</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(34,85,204,.18);border:1px solid rgba(34,85,204,.35);color:#7aabff">Intermediário</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(224,32,32,.15);border:1px solid rgba(224,32,32,.3);color:#ff8080">Avançado</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:clamp(16px,3vw,24px);transition:border-color .2s" onmouseover="this.style.borderColor='rgba(34,85,204,.4)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="text-align:center;min-width:70px">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;line-height:1">SÁB</div>
+            <div style="font-size:10px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase">Sábado</div>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:4px">11h às 20h</div>
+            <div style="font-size:12px;color:var(--faint)">Todas as quadras</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">
+            <span style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(100,220,120,.12);border:1px solid rgba(100,220,120,.25);color:#7de89c">Iniciante</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(34,85,204,.18);border:1px solid rgba(34,85,204,.35);color:#7aabff">Intermediário</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(224,32,32,.15);border:1px solid rgba(224,32,32,.3);color:#ff8080">Avançado</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:clamp(16px,3vw,24px);transition:border-color .2s" onmouseover="this.style.borderColor='rgba(34,85,204,.4)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="text-align:center;min-width:70px">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;line-height:1">DOM</div>
+            <div style="font-size:10px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase">Domingo</div>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:4px">8h às 16h</div>
+            <div style="font-size:12px;color:var(--faint)">Todas as quadras</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">
+            <span style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(100,220,120,.12);border:1px solid rgba(100,220,120,.25);color:#7de89c">Iniciante</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(34,85,204,.18);border:1px solid rgba(34,85,204,.35);color:#7aabff">Intermediário</span>
+            <span style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(224,32,32,.15);border:1px solid rgba(224,32,32,.3);color:#ff8080">Avançado</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-bottom:clamp(32px,5vh,56px)">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+        <div style="width:4px;height:28px;background:var(--blue);border-radius:4px"></div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);color:#fff;letter-spacing:.04em">COMO FUNCIONA</h3>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+        <div style="background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--blue);line-height:1">01</div>
+          <div style="font-size:14px;font-weight:700;color:#fff">Escolha seu nível</div>
+          <div style="font-size:12px;color:var(--faint);line-height:1.6">Iniciante, intermediário ou avançado. As quadras são separadas para garantir a melhor experiência.</div>
+        </div>
+        <div style="background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--blue);line-height:1">02</div>
+          <div style="font-size:14px;font-weight:700;color:#fff">Confirme no WhatsApp</div>
+          <div style="font-size:12px;color:var(--faint);line-height:1.6">Entre em contato para verificar disponibilidade e garantir sua vaga no horário desejado.</div>
+        </div>
+        <div style="background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--blue);line-height:1">03</div>
+          <div style="font-size:14px;font-weight:700;color:#fff">Pague e jogue</div>
+          <div style="font-size:12px;color:var(--faint);line-height:1.6">R$ 60 por sessão, sem mensalidade nem compromisso. Apenas pickleball do bom.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="background:linear-gradient(135deg,var(--blue) 0%,#1a3fa0 100%);border-radius:var(--r);padding:clamp(28px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px">Programação em constante atualização</div>
+        <div class="display" style="font-size:clamp(1.8rem,4vw,3rem);color:#fff">ACOMPANHE NOSSAS<br>REDES SOCIAIS</div>
+        <p style="font-size:13px;color:rgba(255,255,255,.65);margin-top:8px;max-width:380px">Os horários de Day Use mudam frequentemente. Siga a Air Pickleball no Instagram ou fale no WhatsApp para confirmar disponibilidade antes de vir.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <a href="https://www.instagram.com/airpickleballacademy" target="_blank" rel="noopener" class="btn-primary" style="font-size:12px;padding:14px 28px;text-align:center;background:#fff;color:#0B1740">📸 Ver no Instagram ↗</a>
+        <a href="https://wa.me/5511910148889?text=Olá! Quero reservar um Day Use na Air Pickleball." target="_blank" rel="noopener" class="btn-ghost" style="font-size:12px;padding:14px 28px;text-align:center">WhatsApp ↗</a>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -998,7 +1168,7 @@ footer{background:var(--white);padding:60px 0 28px;border-top:1px solid rgba(11,
           Aula Teste — R$ 25
           <svg class="icon" viewBox="0 0 24 24" style="stroke:none;fill:var(--lime)"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
         </a>
-        <a href="#calendar-preview" class="btn-lime-ghost">Ver Horários →</a>
+        <a href="#day-use" class="btn-lime-ghost">Day Use →</a>
       </div>
     </div>
   </div>
@@ -1029,7 +1199,7 @@ footer{background:var(--white);padding:60px 0 28px;border-top:1px solid rgba(11,
       <div>
         <div class="footer-col-title">Comunidade</div>
         <div class="footer-links">
-          <a href="#calendar-preview">Calendário</a>
+          <a href="#day-use">Day Use</a>
           <a href="#faq">FAQ em Vídeo</a>
           <a href="#cta">Matricule-se</a>
           <a href="#planos">Clube Air</a>
