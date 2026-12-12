@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Proposta · AIR Pickleball Academy</title>
+<link rel="icon" href="/public/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap">
+<style>
+:root{--blue:#2255CC;--blue2:#3B72F0;--red:#E02020;--dark:#0B1740;--s1:#122060;--s2:#1A3AAA;--muted:rgba(255,255,255,.62);--faint:rgba(255,255,255,.3);--border:rgba(255,255,255,.1);--card:rgba(255,255,255,.055);--r:20px;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:#fff;font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(18px,4vw,40px)}
+.display{font-family:'Bebas Neue',sans-serif;font-weight:400;line-height:.95;letter-spacing:.02em;text-transform:uppercase}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#7FA3FF}
+.tag::before{content:"";width:28px;height:2px;background:var(--red)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+section{padding-block:clamp(56px,9vw,104px);position:relative}
+h2.display{font-size:clamp(2.4rem,6vw,4.2rem);margin:14px 0 22px}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,4vw,40px);transition:background .3s,backdrop-filter .3s}
+.top.solid{background:rgba(11,23,64,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.top img{height:38px;width:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;font:800 12px/1 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:15px 26px;border-radius:100px;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px -10px rgba(224,32,32,.7)}
+.btn-red:hover{background:#c41818;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--border)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-wa{background:#1FA855;color:#fff}.btn-wa:hover{background:#188a45}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 clamp(48px,9vh,96px);background:var(--dark) var(--bg) center/cover no-repeat;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,23,64,.55) 0%,rgba(11,23,64,.35) 35%,rgba(11,23,64,.96) 100%),linear-gradient(110deg,rgba(11,23,64,.85) 0%,rgba(34,85,204,.25) 100%)}
+.hero .wrap{position:relative;width:100%}
+.hero h1{font-size:clamp(3.4rem,11vw,8.6rem);margin:18px 0 20px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .for{font-size:clamp(1rem,2vw,1.3rem);color:var(--muted);max-width:56ch}
+.hero .for strong{color:#fff;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 36px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:100px;background:rgba(255,255,255,.09);border:1px solid var(--border);font-size:12.5px;font-weight:600;backdrop-filter:blur(8px)}
+.chip.warn{background:rgba(224,32,32,.18);border-color:rgba(224,32,32,.45)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.scroll{position:absolute;right:clamp(18px,4vw,40px);bottom:36px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);writing-mode:vertical-rl}
+@media(max-width:700px){.scroll{display:none}}
+
+/* mensagem */
+.msg{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,6vw,80px);align-items:start}
+@media(max-width:860px){.msg{grid-template-columns:1fr}}
+.msg p.body{font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.75;color:rgba(255,255,255,.86);white-space:pre-wrap}
+.sign{display:flex;align-items:center;gap:14px;margin-top:28px}
+.sign .av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--red));display:grid;place-items:center;font:700 18px 'Inter';}
+.sign small{display:block;color:var(--muted);font-size:13px}
+.glass{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:clamp(22px,3vw,34px);backdrop-filter:blur(10px)}
+
+/* vídeo */
+.video-sec{background:linear-gradient(180deg,var(--dark),#0e1d55 50%,var(--dark))}
+.player{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000;border:1px solid var(--border);box-shadow:0 40px 120px -30px rgba(34,85,204,.65),0 0 0 8px rgba(255,255,255,.03)}
+.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.player.link{display:grid;place-items:center;background:var(--s1)}
+
+/* arena */
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:34px 0}
+.spec{padding:22px;border-radius:var(--r);background:var(--card);border:1px solid var(--border)}
+.spec b{display:block;font:400 clamp(2rem,4vw,2.8rem)/1 'Bebas Neue';letter-spacing:.03em;color:#fff}
+.spec span{font-size:13px;color:var(--muted)}
+.hl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.hl span{padding:10px 18px;border-radius:100px;border:1px solid rgba(224,32,32,.5);background:rgba(224,32,32,.1);font-size:13.5px;font-weight:600}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.gallery img{width:100%;height:100%;object-fit:cover;border-radius:18px;aspect-ratio:4/3;grid-column:span 2}
+.gallery img:first-child:nth-last-child(n+2){grid-column:span 4;aspect-ratio:16/9}
+.gallery.one img{grid-column:span 6;aspect-ratio:21/9}
+@media(max-width:700px){.gallery img,.gallery img:first-child:nth-last-child(n+2){grid-column:span 6;aspect-ratio:16/10}}
+.addr{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;color:var(--muted)}
+
+/* orçamento */
+.budget-sec{background:#f0f4ff;color:var(--dark)}
+.budget-sec .tag{color:var(--blue)}
+.budget-sec h2{color:var(--dark)}
+.budget{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
+@media(max-width:980px){.budget{grid-template-columns:1fr}}
+.items{display:grid;gap:12px}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 20px;background:#fff;border:2px solid transparent;border-radius:18px;padding:20px 22px;box-shadow:0 6px 24px -14px rgba(11,23,64,.35);transition:border-color .2s,opacity .2s,transform .2s}
+.item.off{opacity:.55}
+.item.opt{cursor:pointer}.item.opt:hover{transform:translateY(-2px)}
+.item.opt.on{border-color:var(--blue)}
+.item h3{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.item p{font-size:14px;color:#51608f;grid-column:1}
+.item .calc{font-size:13px;color:#51608f;grid-column:1}
+.item .price{grid-row:1/span 3;grid-column:2;text-align:right;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:10px}
+.item .price b{font:400 1.9rem/1 'Bebas Neue';letter-spacing:.03em;color:var(--dark)}
+.badge{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:100px;background:rgba(34,85,204,.12);color:var(--blue)}
+.sw{position:relative;width:46px;height:26px;flex:none}
+.sw input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.sw i{position:absolute;inset:0;border-radius:100px;background:#c4cde6;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s}
+.sw input:checked+i{background:var(--blue)}.sw input:checked+i::after{transform:translateX(20px)}
+.summary{position:sticky;top:84px;background:var(--dark);color:#fff;border-radius:24px;padding:30px;box-shadow:0 30px 80px -30px rgba(11,23,64,.7)}
+.summary .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:15px;color:var(--muted)}
+.summary .row b{color:#fff;font-weight:600}
+.summary .row.disc b{color:#7CE3A1}
+.summary .total{margin:12px 0 4px;padding-top:18px;border-top:1px solid var(--border)}
+.summary .total small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.summary .total b{display:block;font:400 clamp(2.8rem,6vw,3.8rem)/1.05 'Bebas Neue';letter-spacing:.02em}
+.summary .pay{font-size:13px;color:var(--muted);margin:14px 0 22px;white-space:pre-wrap}
+.summary .btn{width:100%;margin-top:10px}
+.summary .valid{margin-top:16px;text-align:center;font-size:12px;color:var(--faint)}
+.okbox{background:rgba(31,168,85,.15);border:1px solid rgba(31,168,85,.5);border-radius:16px;padding:18px;font-size:14px}
+.okbox b{display:block;font-size:16px;margin-bottom:4px}
+
+/* termos + footer */
+.terms{white-space:pre-wrap;color:var(--muted);font-size:14.5px;max-width:78ch}
+footer{padding:48px 0 60px;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+footer img{height:42px}
+footer a{text-decoration:none;font-weight:600;color:#fff}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:20px;background:rgba(5,10,35,.78);backdrop-filter:blur(8px)}
+.modal.open{display:grid}
+.modal .box{width:min(480px,100%);background:#fff;color:var(--dark);border-radius:26px;padding:34px;box-shadow:0 40px 100px rgba(0,0,0,.5);animation:pop .35s cubic-bezier(.22,1,.36,1)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.96)}}
+.modal h3{font:400 2.4rem/1 'Bebas Neue';letter-spacing:.03em;text-transform:uppercase;margin-bottom:6px}
+.modal p{color:#51608f;font-size:14.5px;margin-bottom:18px}
+.modal label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#51608f;margin:14px 0 6px}
+.modal input{width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid #d5dcf0;font:500 16px 'Inter';color:var(--dark)}
+.modal input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(34,85,204,.15)}
+.modal .sum{margin-top:18px;padding:14px 16px;border-radius:12px;background:#f0f4ff;display:flex;justify-content:space-between;font-weight:700}
+.modal .acts{display:flex;gap:10px;margin-top:22px}.modal .acts .btn{flex:1}
+.modal .btn-ghost{background:#eef1fa;color:var(--dark);border-color:#dde3f4}
+.err{color:#c41818;font-size:13px;margin-top:10px}
+
+/* estados */
+.state{min-height:100svh;display:grid;place-items:center;text-align:center;padding:30px}
+.state h1{font-size:clamp(2.6rem,8vw,5rem);margin:14px 0}
+.state p{color:var(--muted);max-width:44ch;margin:0 auto 26px}
+.spin{width:44px;height:44px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--red);animation:sp 1s linear infinite;margin:auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pv .top{position:absolute}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="app"><div class="state"><div class="spin"></div></div></div>
+<div class="modal" id="modal"></div>
+
+<script src="../assets/proposta-config.js"></script>
+<script src="../assets/proposta-core.js"></script>
+<script>
+(async function () {
+  const A = window.AirProp, { esc, brl } = A;
+  const $app = document.getElementById('app'), $modal = document.getElementById('modal');
+  const qs = new URLSearchParams(location.search);
+  const preview = qs.get('preview') === '1';
+  const slug = qs.get('c');
+  let data = null, sel = {};
+
+  if (preview) document.body.classList.add('pv');
+
+  const stateScreen = (title, msg) => {
+    $app.innerHTML = `<div class="state"><div><span class="tag">AIR Pickleball Academy</span><h1 class="display">${esc(title)}</h1><p>${esc(msg)}</p><a class="btn btn-red" href="/">Conhecer a AIR</a></div></div>`;
+  };
+
+  /* ── render principal ─────────────────────────────────────────────── */
+  function render() {
+    const p = data.proposal, a = { ...A.DEFAULT_ARENA, ...(data.arena || {}) };
+    document.title = `${p.title || 'Proposta'}${p.client_name ? ' · ' + p.client_name : ''} · AIR Pickleball`;
+    const wa = (p.contact_whatsapp || a.whatsapp || '').replace(/\D/g, '');
+    const contact = p.contact_name || a.contact_name || 'Equipe AIR';
+    const emb = A.videoEmbed(p.video_url);
+    const expired = p.valid_until && p.valid_until < new Date().toISOString().slice(0, 10) && p.status !== 'accepted';
+    const forWho = [p.client_name, p.client_company].filter(Boolean).map(esc);
+
+    let video = '';
+    if (emb) {
+      const inner = emb.type === 'iframe'
+        ? `<iframe src="${esc(emb.src)}" title="Vídeo da proposta" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`
+        : emb.type === 'file'
+          ? `<video src="${esc(emb.src)}" controls playsinline preload="metadata"></video>`
+          : `<a class="btn btn-red" href="${esc(emb.src)}" target="_blank" rel="noopener">▶ Assistir ao vídeo</a>`;
+      video = `<section class="video-sec" id="video"><div class="wrap">
+        <div class="reveal"><span class="tag">Mensagem em vídeo</span><h2 class="display">Assista antes de ler</h2></div>
+        <div class="player reveal ${emb.type === 'link' ? 'link' : ''}">${inner}</div></div></section>`;
+    }
+
+    let arena = '';
+    if (p.show_arena) {
+      const g = (a.gallery || []).filter(Boolean);
+      arena = `<section id="arena"><div class="wrap">
+        <div class="reveal"><span class="tag">A arena</span><h2 class="display">${esc(a.headline)}</h2>
+        <p style="color:var(--muted);max-width:68ch;font-size:1.1rem">${esc(a.description)}</p></div>
+        ${(a.specs || []).length ? `<div class="specs reveal">${a.specs.map((s) => `<div class="spec"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>` : ''}
+        ${(a.highlights || []).length ? `<div class="hl reveal">${a.highlights.map((h) => `<span>${esc(h)}</span>`).join('')}</div>` : ''}
+        ${g.length ? `<div class="gallery reveal ${g.length === 1 ? 'one' : ''}">${g.map((u) => `<img src="${esc(u)}" alt="Arena AIR Pickleball" loading="lazy">`).join('')}</div>` : ''}
+        <div class="addr reveal"><span>📍 ${esc(a.address)}</span>${a.maps_url ? `<a class="btn btn-ghost" href="${esc(a.maps_url)}" target="_blank" rel="noopener">Ver no mapa</a>` : ''}</div>
+      </div></section>`;
+    }
+
+    $app.innerHTML = `
+      <header class="top" id="top"><img src="/public/logo.png" alt="AIR Pickleball Academy"><a class="btn btn-red" href="#orcamento" style="padding:12px 20px">Ver orçamento</a></header>
+      <section class="hero" style="--bg:${A.cssUrl(p.cover_image || '/public/quadra.jpg')}">
+        <div class="wrap">
+          <span class="tag">Proposta comercial</span>
+          <h1 class="display">${esc(p.title || 'Proposta')}</h1>
+          <p class="for">${forWho.length ? `Preparada especialmente para <strong>${forWho.join(' · ')}</strong>.` : 'Preparada especialmente para você.'}</p>
+          <div class="chips">
+            ${p.valid_until ? `<span class="chip ${expired ? 'warn' : ''}">${expired ? '⚠️ Expirou em' : '🗓 Válida até'} ${A.fmtDate(p.valid_until)}</span>` : ''}
+            ${p.status === 'accepted' ? `<span class="chip" style="background:rgba(31,168,85,.25)">✓ Proposta aceita</span>` : ''}
+            <span class="chip">📍 Vila da Saúde · São Paulo</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-red" href="#${emb ? 'video' : p.show_arena ? 'arena' : 'orcamento'}">${emb ? '▶ Assistir ao vídeo' : 'Ver proposta'}</a>
+            <a class="btn btn-ghost" href="#orcamento">Ver orçamento</a>
+          </div>
+        </div>
+        <div class="scroll">Role para baixo</div>
+      </section>
+
+      ${p.message ? `<section id="mensagem"><div class="wrap msg">
+        <div class="reveal"><span class="tag">Olá${p.client_name ? ', ' + esc(p.client_name.split(' ')[0]) : ''}</span><h2 class="display">Vamos jogar juntos?</h2>
+          <p class="body">${esc(p.message)}</p>
+          <div class="sign"><div class="av">${esc(contact.trim()[0] || 'A').toUpperCase()}</div><div><strong>${esc(contact)}</strong><small>AIR Pickleball Academy</small></div></div></div>
+        <div class="glass reveal"><span class="tag">Resumo</span>
+          <div style="margin-top:18px;display:grid;gap:14px;font-size:15px">
+            ${p.items?.length ? `<div>📋 <strong>${p.items.filter((i) => !i.optional).length}</strong> item(ns) incluído(s)${p.items.some((i) => i.optional) ? ` + <strong>${p.items.filter((i) => i.optional).length}</strong> opcional(is)` : ''}</div>` : ''}
+            ${emb ? '<div>🎬 Vídeo explicando a proposta</div>' : ''}
+            ${p.show_arena ? '<div>🏟️ Conheça a estrutura da arena</div>' : ''}
+            <div>✅ Orçamento interativo — monte do seu jeito</div>
+          </div></div>
+      </div></section>` : ''}
+
+      ${video}${arena}
+
+      <section class="budget-sec" id="orcamento"><div class="wrap">
+        <div class="reveal"><span class="tag">Orçamento</span><h2 class="display">Monte a sua proposta</h2>
+        ${(p.items || []).some((i) => i.optional) ? `<p style="color:#51608f;margin:-6px 0 22px">Os itens <b>opcionais</b> podem ser ligados ou desligados — o total atualiza na hora.</p>` : ''}</div>
+        <div class="budget" id="budget"></div>
+      </div></section>
+
+      ${p.terms ? `<section id="termos"><div class="wrap"><div class="reveal"><span class="tag">Condições</span><h2 class="display">Termos da proposta</h2><div class="terms">${esc(p.terms)}</div></div></div></section>` : ''}
+
+      <footer><div class="wrap"><img src="/public/logo.png" alt="AIR Pickleball Academy">
+        <div>${esc(a.address)}</div>
+        <div>${wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${a.instagram ? ` · <a href="https://instagram.com/${esc(a.instagram.replace('@', ''))}" target="_blank" rel="noopener">@${esc(a.instagram.replace('@', ''))}</a>` : ''}</div></div></footer>`;
+
+    renderBudget();
+    observe();
+    const top = document.getElementById('top');
+    const onScroll = () => top.classList.toggle('solid', scrollY > 40);
+    window.onscroll = onScroll; onScroll();
+  }
+
+  /* ── orçamento interativo ─────────────────────────────────────────── */
+  function renderBudget() {
+    const p = data.proposal, a = { ...A.DEFAULT_ARENA, ...(data.arena || {}) };
+    const el = document.getElementById('budget'); if (!el) return;
+    const t = A.calc(p, sel);
+    const wa = (p.contact_whatsapp || a.whatsapp || '').replace(/\D/g, '');
+    const expired = p.valid_until && p.valid_until < new Date().toISOString().slice(0, 10);
+    const accepted = p.status === 'accepted';
+    const msg = encodeURIComponent(`Olá! Vi a proposta "${p.title}" da AIR Pickleball e gostaria de conversar.`);
+    const items = (p.items || []).map((it) => {
+      const on = A.itemOn(it, sel);
+      const total = A.lineTotal(it);
+      return `<div class="item ${it.optional ? 'opt' : ''} ${on ? 'on' : 'off'}" ${it.optional && !accepted ? `data-toggle="${esc(it.id)}"` : ''}>
+        <h3>${esc(it.name || 'Item')} ${it.optional ? '<span class="badge">Opcional</span>' : ''}</h3>
+        ${it.description ? `<p>${esc(it.description)}</p>` : ''}
+        <div class="calc">${esc(it.qty)} ${it.unit ? esc(it.unit) + ' × ' : '× '}${brl(it.unit_price)}</div>
+        <div class="price"><b>${brl(total)}</b>${it.optional ? `<label class="sw"><input type="checkbox" ${on ? 'checked' : ''} ${accepted ? 'disabled' : ''} aria-label="Incluir ${esc(it.name)}"><i></i></label>` : ''}</div>
+      </div>`;
+    }).join('') || '<div class="item"><h3>Orçamento em preparação</h3></div>';
+
+    el.innerHTML = `<div class="items reveal in">${items}</div>
+      <aside class="summary reveal in">
+        <span class="tag">Resumo</span>
+        <div style="margin-top:14px">
+          <div class="row"><span>Subtotal</span><b>${brl(t.subtotal)}</b></div>
+          ${t.discount > 0 ? `<div class="row disc"><span>Desconto (${+p.discount_pct}%)</span><b>− ${brl(t.discount)}</b></div>` : ''}
+        </div>
+        <div class="total"><small>Total da proposta</small><b>${brl(t.total)}</b></div>
+        ${p.payment_terms ? `<div class="pay">${esc(p.payment_terms)}</div>` : ''}
+        ${accepted
+          ? `<div class="okbox"><b>✓ Proposta aceita</b>Por ${esc(p.accepted_name || '')} em ${A.fmtDate(p.accepted_at)}${p.accepted_total != null ? ` · ${brl(p.accepted_total)}` : ''}. Em breve entraremos em contato!</div>`
+          : `<button class="btn btn-red" id="accept" ${expired || preview ? 'disabled' : ''}>${expired ? 'Proposta expirada' : 'Aceitar proposta'}</button>`}
+        ${wa ? `<a class="btn btn-wa" href="https://wa.me/${wa}?text=${msg}" target="_blank" rel="noopener">Falar no WhatsApp</a>` : ''}
+        ${p.valid_until && !accepted ? `<div class="valid">${expired ? 'Expirou' : 'Válida até'} ${A.fmtDate(p.valid_until)}</div>` : ''}
+      </aside>`;
+  }
+
+  document.addEventListener('click', (e) => {
+    const card = e.target.closest('[data-toggle]');
+    if (card && !e.target.closest('.sw')) { const id = card.dataset.toggle, it = data.proposal.items.find((x) => x.id === id); sel[id] = !A.itemOn(it, sel); renderBudget(); return; }
+    if (e.target.closest('.sw input')) { const card2 = e.target.closest('[data-toggle]'); if (card2) { sel[card2.dataset.toggle] = e.target.checked; renderBudget(); } return; }
+    if (e.target.closest('#accept')) openModal();
+    if (e.target.closest('[data-close]')) $modal.classList.remove('open');
+  });
+  $modal.addEventListener('click', (e) => { if (e.target === $modal) $modal.classList.remove('open'); });
+
+  function openModal() {
+    const p = data.proposal, t = A.calc(p, sel);
+    $modal.innerHTML = `<form class="box" id="acceptForm">
+      <h3>Aceitar proposta</h3><p>Confirme seus dados para aceitar. Nossa equipe entra em contato para os próximos passos.</p>
+      <label for="an">Seu nome</label><input id="an" required autocomplete="name" value="${esc(p.client_name || '')}">
+      <label for="ap">WhatsApp</label><input id="ap" required type="tel" autocomplete="tel" placeholder="(11) 90000-0000">
+      <div class="sum"><span>Total</span><span>${brl(t.total)}</span></div>
+      <div class="err" id="aerr"></div>
+      <div class="acts"><button type="button" class="btn btn-ghost" data-close>Voltar</button><button class="btn btn-red" id="asend">Confirmar</button></div></form>`;
+    $modal.classList.add('open');
+    document.getElementById('acceptForm').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const btn = document.getElementById('asend'); btn.disabled = true; btn.textContent = 'Enviando…';
+      try {
+        const p2 = data.proposal, t2 = A.calc(p2, sel);
+        const selection = (p2.items || []).filter((i) => A.itemOn(i, sel)).map((i) => ({ id: i.id, name: i.name, total: A.lineTotal(i) }));
+        const ok = await A.store.accept(slug, document.getElementById('an').value.trim(), document.getElementById('ap').value.trim(), selection, t2.total);
+        if (!ok) throw new Error('Não foi possível aceitar: a proposta pode ter expirado ou já foi aceita.');
+        Object.assign(p2, { status: 'accepted', accepted_name: document.getElementById('an').value.trim(), accepted_at: new Date().toISOString(), accepted_total: t2.total });
+        $modal.classList.remove('open'); renderBudget(); scrollTo({ top: document.getElementById('orcamento').offsetTop - 60, behavior: 'smooth' });
+      } catch (err) { document.getElementById('aerr').textContent = err.message; btn.disabled = false; btn.textContent = 'Confirmar'; }
+    });
+  }
+
+  function observe() {
+    const els = document.querySelectorAll('.reveal:not(.in)');
+    if (!('IntersectionObserver' in window)) return els.forEach((e) => e.classList.add('in'));
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
+    els.forEach((e) => io.observe(e));
+  }
+
+  /* ── inicialização ────────────────────────────────────────────────── */
+  if (preview) {
+    // Painel dos sócios envia os dados em tempo real via postMessage
+    addEventListener('message', (ev) => {
+      if (ev.origin !== location.origin || !ev.data || !ev.data.airPreview) return;
+      const y = scrollY; data = ev.data.airPreview; render();
+      // mantém o vídeo/scroll: só re-renderiza quando algo muda no painel
+      scrollTo(0, y);
+    });
+    parent.postMessage({ airPreviewReady: true }, location.origin);
+    return;
+  }
+  if (!A.store) return stateScreen('Sistema em configuração', 'O sistema de propostas ainda não foi conectado ao banco de dados.');
+  if (!slug) return stateScreen('Link incompleto', 'Confira se o endereço da proposta foi copiado por inteiro.');
+  try {
+    await A.store.init();
+    data = await A.store.getPublic(slug, true);
+    if (!data) return stateScreen('Proposta indisponível', 'Não encontramos esta proposta. Ela pode ter sido removida ou o link está incorreto.');
+    render();
+  } catch (err) { console.error(err); stateScreen('Algo deu errado', 'Não conseguimos carregar a proposta agora. Tente novamente em instantes.'); }
+})();
+</script>
+</body>
+</html>

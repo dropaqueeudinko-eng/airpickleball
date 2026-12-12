@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Propostas · Painel AIR Pickleball</title>
+<link rel="icon" href="/public/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--blue:#2255CC;--red:#E02020;--navy:#0B1740;--bg:#f2f5fc;--card:#fff;--line:#e2e8f6;--ink:#0B1740;--mut:#5b6894;--ok:#13a05a;--r:16px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+.display{font-family:'Bebas Neue',sans-serif;letter-spacing:.03em;text-transform:uppercase;font-weight:400}
+
+/* barra superior */
+.bar{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;display:flex;align-items:center;gap:22px;padding:0 clamp(14px,3vw,32px);height:62px}
+.bar img{height:34px}
+.bar nav{display:flex;gap:4px;margin-left:8px}
+.bar nav button{background:none;border:0;color:rgba(255,255,255,.65);padding:10px 16px;border-radius:100px;font-weight:600;font-size:14px;cursor:pointer}
+.bar nav button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.bar nav button.on{color:#fff;background:var(--blue)}
+.bar .sp{flex:1}
+.bar .who{font-size:13px;color:rgba(255,255,255,.65)}
+.demo{background:#ffb020;color:#2b1a00;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px}
+.page{max-width:1280px;margin:0 auto;padding:clamp(18px,3vw,36px) clamp(14px,3vw,32px) 80px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.head h1{font-size:clamp(2.2rem,5vw,3.2rem);line-height:1}
+.head p{color:var(--mut)}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;padding:10px 16px;border-radius:100px;font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:none;color:var(--ink);transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover{background:#1a45aa;color:#fff}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.red:hover{background:#bb1818;color:#fff}
+.btn.sm{padding:7px 12px;font-size:12.5px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--mut)}.btn.ghost:hover{background:#e8edfa;color:var(--ink)}
+.btn.dng:hover{border-color:var(--red);color:var(--red)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+
+/* estatísticas */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.stat small{color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.stat b{display:block;font:400 2.3rem/1.1 'Bebas Neue';letter-spacing:.02em}
+.stat.ok b{color:var(--ok)}
+
+/* cards de proposta */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .2s,transform .2s}
+.pc:hover{box-shadow:0 14px 34px -18px rgba(11,23,64,.35);transform:translateY(-2px)}
+.pc h3{font-size:17px;line-height:1.25}
+.pc .sub{color:var(--mut);font-size:13.5px}
+.pc .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut)}
+.pc .val{font:400 1.8rem/1 'Bebas Neue';letter-spacing:.03em}
+.pc .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.st{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:100px}
+.st.draft{background:#e8edfa;color:var(--mut)}.st.published{background:#dde8ff;color:var(--blue)}.st.accepted{background:#d8f5e6;color:var(--ok)}
+.empty{text-align:center;padding:70px 20px;background:#fff;border:2px dashed var(--line);border-radius:var(--r);color:var(--mut)}
+.empty h3{font:400 2rem 'Bebas Neue';color:var(--ink);letter-spacing:.03em}
+
+/* editor */
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,44%);gap:24px;align-items:start}
+@media(max-width:1100px){.ed{grid-template-columns:1fr}.pvbox{position:static!important;height:640px!important}}
+.edbar{position:sticky;top:62px;z-index:20;background:rgba(242,245,252,.92);backdrop-filter:blur(10px);margin:0 calc(-1*clamp(14px,3vw,32px)) 22px;padding:12px clamp(14px,3vw,32px);display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
+.edbar .sp{flex:1}
+.dirty{font-size:12px;font-weight:700;color:#c47a00}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:16px}
+.sec h2{font:400 1.7rem/1 'Bebas Neue';letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.sec .hint{color:var(--mut);font-size:13.5px;margin-bottom:16px}
+.f{display:grid;gap:6px;margin-bottom:14px}
+.f label{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.f input,.f textarea,.f select,.it input,.it textarea,.mini input{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;transition:.15s}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f textarea:focus,.f select:focus,.it input:focus,.it textarea:focus,.mini input:focus,.login input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(34,85,204,.13)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:600px){.r2,.r3{grid-template-columns:1fr}}
+.inl{display:flex;gap:8px}.inl input{flex:1}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--blue)}
+.vthumb{margin-top:10px;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;max-width:340px}
+.vthumb img,.vthumb video{width:100%;height:100%;object-fit:cover}
+.cover{margin-top:10px;width:100%;max-width:340px;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+
+/* itens do orçamento */
+.it{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:#fafbff}
+.it .l1{display:grid;grid-template-columns:1fr;gap:8px}
+.it .l2{display:grid;grid-template-columns:70px 1fr 120px;gap:8px;margin-top:8px}
+.it .l3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:10px}
+.it .l3 .tot{margin-left:auto;font:400 1.4rem/1 'Bebas Neue';letter-spacing:.03em}
+.it textarea{min-height:56px;margin-top:8px;resize:vertical}
+.it .tools{display:flex;gap:4px}
+.totbox{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:14px 16px;background:var(--navy);color:#fff;border-radius:14px}
+.totbox b{font:400 2rem/1 'Bebas Neue';letter-spacing:.03em}
+.linkbox{display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:100px;padding:5px 5px 5px 16px;font-size:13px;color:var(--mut);max-width:100%;min-width:0}
+.linkbox span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+
+/* preview */
+.pvbox{position:sticky;top:140px;height:calc(100vh - 160px);min-height:520px;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.pvtop{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--mut)}
+.pvtop .sp{flex:1}
+.pvstage{flex:1;background:#dfe5f5;display:flex;justify-content:center;overflow:auto}
+.pvstage iframe{border:0;width:100%;height:100%;background:#0B1740;transition:width .25s}
+.pvstage.m iframe{width:390px;margin:12px 0;border-radius:22px;height:calc(100% - 24px);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+
+/* arena / equipe */
+.mini{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px}
+.mini.one{grid-template-columns:1fr auto}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.gal div{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#dfe5f5}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal button{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(11,23,64,.8);color:#fff;cursor:pointer}
+.prow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.prow span{flex:1}
+
+/* login */
+.lw{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(1200px 600px at 20% -10%,#1a3aaa 0,transparent 60%),var(--navy)}
+.login{width:min(420px,100%);background:#fff;border-radius:26px;padding:36px;box-shadow:0 40px 100px rgba(0,0,0,.45)}
+.login img{height:50px;margin-bottom:18px}
+.login h1{font-size:2.4rem;line-height:1}
+.login p{color:var(--mut);margin:6px 0 20px;font-size:14px}
+.login input{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:12px}
+.login .btn{width:100%;justify-content:center;padding:14px}
+.note{background:#fff7e0;border:1px solid #ffd96b;border-radius:12px;padding:14px;font-size:13.5px;margin-top:14px;color:#5a4300}
+.note code,.sec code{background:rgba(11,23,64,.07);padding:1px 6px;border-radius:6px;font-size:12.5px}
+.err{color:#c41818;font-size:13.5px;margin:-4px 0 12px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:100px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.bad{background:var(--red)}
+</style>
+</head>
+<body>
+<div id="root"></div><div id="toast"></div>
+<input type="file" id="file" hidden>
+
+<script src="../assets/proposta-config.js"></script>
+<script src="../assets/proposta-core.js"></script>
+<script>
+(function () {
+  const A = window.AirProp, { esc, brl } = A;
+  const $root = document.getElementById('root'), $file = document.getElementById('file'), $toast = document.getElementById('toast');
+  const S = { user: null, view: 'list', proposals: [], draft: null, dirty: false, arena: null, partners: [], device: 'd' };
+  const STATUS = { draft: 'Rascunho', published: 'Enviada', accepted: 'Aceita' };
+
+  const toast = (m, bad) => { $toast.textContent = m; $toast.className = 'show' + (bad ? ' bad' : ''); clearTimeout(toast.t); toast.t = setTimeout(() => ($toast.className = ''), 2800); };
+  const copy = async (t) => { try { await navigator.clipboard.writeText(t); } catch { const i = document.createElement('input'); i.value = t; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); } toast('Link copiado!'); };
+  const guard = async (fn) => { try { return await fn(); } catch (e) { console.error(e); toast(e.message || 'Algo deu errado', true); } };
+  const total = (p) => A.calc(p, {}).total;
+
+  /* ══ boot ══ */
+  async function boot() {
+    if (!A.store) return renderSetup();
+    await A.store.init();
+    S.user = await A.store.session();
+    S.user ? await enter() : renderLogin();
+  }
+  async function enter() {
+    S.view = 'list';
+    await guard(async () => { S.proposals = await A.store.list(); S.arena = await A.store.getArena(); });
+    render();
+  }
+
+  function renderSetup() {
+    $root.innerHTML = `<div class="lw"><div class="login"><img src="/public/logo.png" alt="AIR"><h1 class="display">Quase lá</h1>
+      <p>O painel de propostas precisa ser conectado ao Supabase. Siga o passo a passo em <code>supabase/LEIA-ME.md</code> e preencha <code>assets/proposta-config.js</code>.</p></div></div>`;
+  }
+  function renderLogin(err) {
+    $root.innerHTML = `<div class="lw"><form class="login" id="lf"><img src="/public/logo.png" alt="AIR Pickleball">
+      <h1 class="display">Painel de propostas</h1><p>Acesso exclusivo dos sócios.${A.mode === 'demo' ? '' : ''}</p>
+      <input type="email" id="le" placeholder="E-mail" required autocomplete="username">
+      ${A.mode === 'demo' ? '' : '<input type="password" id="lp" placeholder="Senha" required autocomplete="current-password">'}
+      <div class="err" id="lerr">${esc(err || '')}</div>
+      <button class="btn pri" id="lb">Entrar</button>
+      ${A.mode === 'demo' ? '<div class="note"><b>Modo demonstração.</b> Os dados ficam só neste navegador. Para os sócios compartilharem propostas de verdade, conecte o Supabase (veja <code>supabase/LEIA-ME.md</code>). Digite qualquer e-mail para entrar.</div>' : ''}</form></div>`;
+    document.getElementById('lf').onsubmit = async (e) => {
+      e.preventDefault(); const b = document.getElementById('lb'); b.disabled = true; b.textContent = 'Entrando…';
+      try { S.user = await A.store.signIn(document.getElementById('le').value.trim(), document.getElementById('lp')?.value); await enter(); }
+      catch (er) { renderLogin(er.message); }
+    };
+  }
+
+  /* ══ estrutura ══ */
+  function shell(inner) {
+    $root.innerHTML = `<div class="bar"><img src="/public/logo.png" alt="AIR">
+      <nav>${[['list', 'Propostas'], ['arena', 'Dados da arena'], ...(A.mode === 'supabase' ? [['team', 'Sócios']] : [])].map(([k, l]) => `<button data-act="nav" data-v="${k}" class="${S.view === k || (k === 'list' && S.view === 'edit') ? 'on' : ''}">${l}</button>`).join('')}</nav>
+      <div class="sp"></div>${A.mode === 'demo' ? '<span class="demo">Demonstração</span>' : ''}
+      <span class="who">${esc(S.user?.email || '')}</span><button class="btn sm ghost" style="color:#fff" data-act="logout">Sair</button></div>
+      <div class="page">${inner}</div>`;
+  }
+  function render() { ({ list: renderList, edit: renderEdit, arena: renderArena, team: renderTeam })[S.view](); }
+
+  /* ══ lista ══ */
+  function renderList() {
+    const ps = S.proposals, accepted = ps.filter((p) => p.status === 'accepted');
+    const stat = (l, v, c = '') => `<div class="stat ${c}"><small>${l}</small><b>${v}</b></div>`;
+    shell(`<div class="head"><div><h1 class="display">Propostas</h1><p>Crie, envie por link e acompanhe quem abriu e quem aceitou.</p></div>
+      <button class="btn red" data-act="new">＋ Nova proposta</button></div>
+      <div class="stats">${stat('Total', ps.length)}${stat('Enviadas', ps.filter((p) => p.status === 'published').length)}${stat('Visualizações', ps.reduce((n, p) => n + (p.views || 0), 0))}${stat('Aceitas', accepted.length, 'ok')}${stat('Valor aceito', brl(accepted.reduce((n, p) => n + (+p.accepted_total || 0), 0)), 'ok')}</div>
+      ${ps.length ? `<div class="grid">${ps.map(card).join('')}</div>` : `<div class="empty"><h3>Nenhuma proposta ainda</h3><p style="margin:6px 0 18px">Crie a primeira e envie o link para o cliente.</p><button class="btn red" data-act="new">＋ Criar proposta</button></div>`}`);
+  }
+  function card(p) {
+    const seen = p.last_viewed_at ? new Date(p.last_viewed_at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : null;
+    return `<div class="pc" data-id="${p.id}">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h3>${esc(p.client_name || 'Sem nome')}${p.client_company ? ' · ' + esc(p.client_company) : ''}</h3><div class="sub">${esc(p.title)}</div></div><span class="st ${p.status}">${STATUS[p.status]}</span></div>
+      <div class="val">${brl(p.status === 'accepted' && p.accepted_total != null ? p.accepted_total : total(p))}</div>
+      <div class="meta"><span>👁 ${p.views || 0} ${p.views === 1 ? 'visualização' : 'visualizações'}</span>${seen ? `<span>Última: ${seen}</span>` : '<span>Ainda não aberta</span>'}${p.valid_until ? `<span>🗓 até ${A.fmtDate(p.valid_until)}</span>` : ''}</div>
+      ${p.status === 'accepted' ? `<div class="meta" style="color:var(--ok);font-weight:600">✓ Aceita por ${esc(p.accepted_name || '')} em ${A.fmtDate(p.accepted_at)}${p.accepted_phone ? ' · ' + esc(p.accepted_phone) : ''}</div>` : ''}
+      <div class="acts"><button class="btn sm pri" data-act="edit">Editar</button><button class="btn sm" data-act="copylink">Copiar link</button><a class="btn sm" href="${A.publicLink(p.slug)}" target="_blank" rel="noopener">Abrir</a><button class="btn sm ghost" data-act="dup">Duplicar</button><button class="btn sm ghost dng" data-act="del">Excluir</button></div></div>`;
+  }
+
+  /* ══ editor ══ */
+  function openEditor(p) { S.draft = JSON.parse(JSON.stringify(p)); S.dirty = false; S.view = 'edit'; render(); }
+  const D = () => S.draft;
+  const fld = (label, k, type = 'text', ph = '') => `<div class="f"><label>${label}</label><input type="${type}" data-k="${k}" value="${esc(D()[k] ?? '')}" placeholder="${esc(ph)}"></div>`;
+
+  function renderEdit() {
+    const p = D(), url = A.publicLink(p.slug), emb = A.videoEmbed(p.video_url);
+    shell(`<div class="edbar">
+        <button class="btn sm" data-act="back">← Voltar</button>
+        <div class="f" style="margin:0;display:flex;flex-direction:row;align-items:center;gap:8px"><label style="margin:0">Status</label>
+          <select data-k="status" style="width:auto;padding:8px 12px"><option value="draft">Rascunho (privada)</option><option value="published">Enviada (link ativo)</option>${p.status === 'accepted' ? '<option value="accepted">Aceita</option>' : ''}</select></div>
+        <div class="linkbox"><span id="lk">${esc(url)}</span><button class="btn sm pri" data-act="copyurl">Copiar</button></div>
+        <a class="btn sm" id="openlk" href="${esc(url)}" target="_blank" rel="noopener">Abrir ↗</a>
+        <div class="sp"></div><span class="dirty" id="dirty"></span><button class="btn pri" data-act="save" id="savebtn">Salvar</button></div>
+
+      <div class="ed"><div>
+        <div class="sec"><h2>Cliente e mensagem</h2><div class="hint">Quem vai receber e o texto de abertura da proposta.</div>
+          <div class="r2">${fld('Nome do cliente', 'client_name', 'text', 'Ex.: Mariana Souza')}${fld('Empresa (opcional)', 'client_company', 'text', 'Ex.: Acme Ltda.')}</div>
+          ${fld('Título da proposta', 'title', 'text', 'Ex.: Evento corporativo de fim de ano')}
+          <div class="f"><label>Mensagem de abertura</label><textarea data-k="message">${esc(p.message)}</textarea></div>
+          <div class="r3">${fld('Válida até', 'valid_until', 'date')}${fld('Seu nome na assinatura', 'contact_name', 'text', 'Padrão: dados da arena')}${fld('WhatsApp (com DDD)', 'contact_whatsapp', 'tel', 'Padrão: dados da arena')}</div></div>
+
+        <div class="sec"><h2>Vídeo da proposta</h2><div class="hint">Cole o link do YouTube (recomendado: “não listado”), Vimeo ou Loom — ou envie um arquivo MP4 (até 50&nbsp;MB).</div>
+          <div class="f"><div class="inl"><input data-k="video_url" id="vurl" value="${esc(p.video_url)}" placeholder="https://youtu.be/…"><button class="btn" data-act="upload" data-target="video_url">Enviar arquivo</button></div></div>
+          <div id="vinfo">${videoInfo(emb)}</div></div>
+
+        <div class="sec"><h2>Imagem de capa</h2><div class="hint">Aparece no topo da proposta.</div>
+          <div class="f"><div class="inl"><input data-k="cover_image" value="${esc(p.cover_image)}" placeholder="/public/quadra.jpg"><button class="btn" data-act="upload" data-target="cover_image">Enviar imagem</button></div></div>
+          <img class="cover" id="coverimg" src="${esc(p.cover_image)}" alt="" onerror="this.style.display='none'" onload="this.style.display='block'"></div>
+
+        <div class="sec"><h2>Orçamento</h2><div class="hint">Itens fixos entram sempre. Itens <b>opcionais</b> o cliente liga/desliga e o total atualiza na hora.</div>
+          <div id="items"></div>
+          <button class="btn" data-act="additem">＋ Adicionar item</button>
+          <div class="r2" style="margin-top:18px">${fld('Desconto geral (%)', 'discount_pct', 'number', '0')}<div></div></div>
+          <div class="f"><label>Condições de pagamento</label><textarea data-k="payment_terms" style="min-height:80px">${esc(p.payment_terms)}</textarea></div>
+          <div class="totbox"><span>Total (itens fixos + opcionais ligados por padrão)</span><b id="tot"></b></div></div>
+
+        <div class="sec"><h2>Termos e observações</h2><div class="hint">Regras de cancelamento, o que está incluso, etc. (opcional)</div>
+          <div class="f"><textarea data-k="terms" style="min-height:120px">${esc(p.terms)}</textarea></div></div>
+
+        <div class="sec"><h2>Arena</h2><label class="chk"><input type="checkbox" data-k="show_arena" ${p.show_arena ? 'checked' : ''}> Mostrar a seção “A arena” nesta proposta</label>
+          <div class="hint" style="margin:10px 0 0">Os dados (fotos, números, endereço) são os mesmos em todas as propostas — edite em <a href="#" data-act="nav" data-v="arena">Dados da arena</a>.</div></div>
+      </div>
+
+      <div class="pvbox"><div class="pvtop">Pré-visualização<div class="sp"></div>
+        <button class="btn sm ${S.device === 'd' ? 'pri' : ''}" data-act="dev" data-d="d">Desktop</button><button class="btn sm ${S.device === 'm' ? 'pri' : ''}" data-act="dev" data-d="m">Celular</button></div>
+        <div class="pvstage ${S.device}" id="stage"><iframe id="pv" src="../proposta/?preview=1" title="Pré-visualização"></iframe></div></div></div>`);
+    document.querySelector('[data-k=status]').value = p.status;
+    S.pvReady = false; renderItems();
+  }
+  const videoInfo = (emb) => !emb ? '' : emb.type === 'iframe' ? `<div class="vthumb">${emb.thumb ? `<img src="${esc(emb.thumb)}" alt="">` : ''}</div><div class="hint" style="margin-top:8px">✓ Vídeo reconhecido — confira na pré-visualização.</div>`
+    : emb.type === 'file' ? `<div class="vthumb"><video src="${esc(emb.src)}" muted preload="metadata"></video></div>` : `<div class="hint">Link genérico: o cliente verá um botão “Assistir ao vídeo”. Para tocar na página, use YouTube, Vimeo, Loom ou um arquivo MP4.</div>`;
+
+  function renderItems() {
+    const el = document.getElementById('items'); if (!el) return;
+    el.innerHTML = D().items.map((it, i) => `<div class="it" data-i="${i}">
+      <div class="l1"><input data-f="name" value="${esc(it.name)}" placeholder="Nome do item (ex.: Locação de quadra)"></div>
+      <textarea data-f="description" placeholder="Descrição (opcional)">${esc(it.description || '')}</textarea>
+      <div class="l2"><input data-f="qty" type="number" min="0" step="any" value="${esc(it.qty)}" title="Quantidade"><input data-f="unit" value="${esc(it.unit || '')}" placeholder="Unidade (hora, mês, evento…)"><input data-f="unit_price" type="number" min="0" step="0.01" value="${esc(it.unit_price)}" title="Preço unitário (R$)" placeholder="R$ unit."></div>
+      <div class="l3"><label class="chk"><input type="checkbox" data-f="optional" ${it.optional ? 'checked' : ''}> Opcional</label>
+        ${it.optional ? `<label class="chk"><input type="checkbox" data-f="default_on" ${it.default_on ? 'checked' : ''}> Já vem ligado</label>` : ''}
+        <span class="tot" data-line>${brl(A.lineTotal(it))}</span>
+        <span class="tools"><button class="btn sm ghost" data-act="itup" ${i === 0 ? 'disabled' : ''}>↑</button><button class="btn sm ghost" data-act="itdn" ${i === D().items.length - 1 ? 'disabled' : ''}>↓</button><button class="btn sm ghost dng" data-act="itdel">✕</button></span></div></div>`).join('') || '<div class="hint">Nenhum item. Adicione o primeiro.</div>';
+    updTotal();
+  }
+  const updTotal = () => { const t = document.getElementById('tot'); if (t) t.textContent = brl(A.calc(D(), {}).total); };
+
+  let pvT;
+  function pushPreview() { clearTimeout(pvT); pvT = setTimeout(() => { const f = document.getElementById('pv'); if (f?.contentWindow && S.pvReady) f.contentWindow.postMessage({ airPreview: { proposal: D(), arena: S.arena } }, location.origin); }, 140); }
+  addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.airPreviewReady) { S.pvReady = true; pushPreview(); } });
+  const markDirty = () => { S.dirty = true; const d = document.getElementById('dirty'); if (d) d.textContent = '● Alterações não salvas'; pushPreview(); };
+
+  async function save() {
+    const b = document.getElementById('savebtn'); if (b) { b.disabled = true; b.textContent = 'Salvando…'; }
+    await guard(async () => {
+      const p = D(); p.created_by = p.created_by || S.user?.email;
+      if (!p.client_name.trim() && !p.client_company.trim()) throw new Error('Informe o nome do cliente.');
+      const saved = await A.store.save(p);
+      const i = S.proposals.findIndex((x) => x.id === saved.id); i >= 0 ? (S.proposals[i] = saved) : S.proposals.unshift(saved);
+      S.draft = { ...D(), ...saved }; S.dirty = false;
+      const d = document.getElementById('dirty'); if (d) d.textContent = '✓ Salvo'; toast('Proposta salva');
+    });
+    if (b) { b.disabled = false; b.textContent = 'Salvar'; }
+  }
+
+  /* ══ arena ══ */
+  function renderArena() {
+    const a = S.arena;
+    const fl = (l, k, ph = '', area) => `<div class="f"><label>${l}</label>${area ? `<textarea data-a="${k}">${esc(a[k] || '')}</textarea>` : `<input data-a="${k}" value="${esc(a[k] || '')}" placeholder="${esc(ph)}">`}</div>`;
+    shell(`<div class="head"><div><h1 class="display">Dados da arena</h1><p>Informações usadas em <b>todas</b> as propostas. Edite aqui uma vez só.</p></div><button class="btn pri" data-act="savearena">Salvar dados da arena</button></div>
+      <div class="sec"><h2>Apresentação</h2>${fl('Título da seção', 'headline')}${fl('Descrição', 'description', '', 1)}</div>
+      <div class="sec"><h2>Números e estrutura</h2><div class="hint">Cards em destaque (ex.: “4” — “Quadras oficiais cobertas”).</div>
+        <div id="specs">${(a.specs || []).map((s, i) => `<div class="mini" data-i="${i}"><input data-s="value" value="${esc(s.value)}" placeholder="Valor (ex.: 4)"><input data-s="label" value="${esc(s.label)}" placeholder="Descrição"><button class="btn sm ghost dng" data-act="spdel">✕</button></div>`).join('')}</div>
+        <button class="btn sm" data-act="spadd">＋ Adicionar</button></div>
+      <div class="sec"><h2>Diferenciais</h2><div class="hint">Etiquetas curtas.</div>
+        <div id="hls">${(a.highlights || []).map((h, i) => `<div class="mini one" data-i="${i}"><input data-h value="${esc(h)}"><button class="btn sm ghost dng" data-act="hldel">✕</button></div>`).join('')}</div>
+        <button class="btn sm" data-act="hladd">＋ Adicionar</button></div>
+      <div class="sec"><h2>Galeria de fotos</h2><div class="hint">A primeira foto aparece maior.</div>
+        <div class="gal">${(a.gallery || []).map((u, i) => `<div data-i="${i}"><img src="${esc(u)}" alt=""><button data-act="gdel" title="Remover">✕</button></div>`).join('')}</div>
+        <button class="btn sm" data-act="gadd">＋ Enviar foto</button></div>
+      <div class="sec"><h2>Contato e localização</h2>${fl('Endereço', 'address')}${fl('Link do Google Maps', 'maps_url')}
+        <div class="r3">${fl('WhatsApp padrão (com 55 + DDD)', 'whatsapp', '5511910148889')}${fl('Nome padrão na assinatura', 'contact_name')}${fl('Instagram (sem @)', 'instagram')}</div></div>`);
+  }
+
+  /* ══ equipe ══ */
+  async function renderTeam() {
+    await guard(async () => { S.partners = await A.store.partners(); });
+    shell(`<div class="head"><div><h1 class="display">Sócios</h1><p>Quem pode entrar neste painel e editar propostas.</p></div></div>
+      <div class="sec"><h2>Acessos liberados</h2>${S.partners.map((m) => `<div class="prow"><span>${esc(m.email)}</span>${m.email.toLowerCase() === (S.user.email || '').toLowerCase() ? '<small>você</small>' : `<button class="btn sm ghost dng" data-act="pdel" data-e="${esc(m.email)}">Remover</button>`}</div>`).join('') || '<div class="hint">Ninguém ainda.</div>'}
+        <form id="pf" class="inl" style="margin-top:16px"><input type="email" id="pe" placeholder="email-do-socio@exemplo.com" required style="padding:11px 13px;border:1.5px solid var(--line);border-radius:12px"><button class="btn pri">Liberar acesso</button></form>
+        <div class="note">Depois de liberar o e-mail aqui, crie o login dele no Supabase: <b>Authentication → Users → Add user</b> (com senha). Sem isso ele não consegue entrar.</div></div>`);
+    document.getElementById('pf').onsubmit = (e) => { e.preventDefault(); guard(async () => { await A.store.addPartner(document.getElementById('pe').value); toast('Acesso liberado'); renderTeam(); }); };
+  }
+
+  /* ══ eventos ══ */
+  function upload(cb) {
+    $file.value = ''; $file.accept = 'image/*,video/mp4,video/webm,video/quicktime';
+    $file.onchange = () => { const f = $file.files[0]; if (!f) return; toast('Enviando arquivo…'); guard(async () => { cb(await A.store.upload(f)); toast('Arquivo enviado'); }); };
+    $file.click();
+  }
+
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if (S.view === 'edit' && D()) {
+      if (t.dataset.k) {
+        let v = t.type === 'checkbox' ? t.checked : t.type === 'number' ? (t.value === '' ? 0 : +t.value) : t.value;
+        if (t.dataset.k === 'valid_until' && !v) v = '';
+        D()[t.dataset.k] = v; markDirty();
+        if (t.dataset.k === 'video_url') document.getElementById('vinfo').innerHTML = videoInfo(A.videoEmbed(v));
+        if (t.dataset.k === 'cover_image') { const im = document.getElementById('coverimg'); im.src = v; }
+        if (t.dataset.k === 'discount_pct') updTotal();
+      } else if (t.dataset.f) {
+        const row = t.closest('.it'), it = D().items[+row.dataset.i], f = t.dataset.f;
+        it[f] = t.type === 'checkbox' ? t.checked : t.type === 'number' ? (t.value === '' ? 0 : +t.value) : t.value;
+        if (f === 'optional') { if (it.optional && it.default_on === undefined) it.default_on = true; renderItems(); }
+        else { row.querySelector('[data-line]').textContent = brl(A.lineTotal(it)); updTotal(); }
+        markDirty();
+      }
+    } else if (S.view === 'arena') {
+      if (t.dataset.a) S.arena[t.dataset.a] = t.value;
+      else if (t.dataset.s) S.arena.specs[+t.closest('.mini').dataset.i][t.dataset.s] = t.value;
+      else if (t.hasAttribute('data-h')) S.arena.highlights[+t.closest('.mini').dataset.i] = t.value;
+    }
+  });
+
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const act = b.dataset.act, card = b.closest('.pc'), P = card && S.proposals.find((x) => x.id === card.dataset.id);
+    if (act === 'nav' || act === 'back') {
+      e.preventDefault();
+      if (S.dirty && !confirm('Há alterações não salvas. Sair mesmo assim?')) return;
+      S.dirty = false; S.view = act === 'back' ? 'list' : b.dataset.v; S.draft = null; S.pvReady = false;
+      if (S.view === 'list') await guard(async () => { S.proposals = await A.store.list(); });
+      return render();
+    }
+    if (act === 'logout') { if (S.dirty && !confirm('Há alterações não salvas. Sair mesmo assim?')) return; await A.store.signOut(); S.user = null; return renderLogin(); }
+    if (act === 'new') { const p = A.blankProposal(); p.created_by = S.user?.email; S.pvReady = false; return openEditor(p); }
+    if (act === 'edit') { S.pvReady = false; return openEditor(P); }
+    if (act === 'copylink') return copy(A.publicLink(P.slug));
+    if (act === 'dup') { const c = JSON.parse(JSON.stringify(P)); Object.assign(c, { id: A.uid(), slug: A.newSlug(P.client_name), status: 'draft', views: 0, last_viewed_at: null, accepted_at: null, accepted_name: null, accepted_phone: null, accepted_total: null, accepted_selection: null, title: P.title + ' (cópia)' }); c.items.forEach((i) => (i.id = A.uid())); S.pvReady = false; return openEditor(c); }
+    if (act === 'del') { if (!confirm(`Excluir a proposta de “${P.client_name || 'sem nome'}”? Isso não pode ser desfeito e o link deixará de funcionar.`)) return; return guard(async () => { await A.store.remove(P.id); S.proposals = S.proposals.filter((x) => x.id !== P.id); toast('Proposta excluída'); render(); }); }
+
+    /* editor */
+    if (act === 'save') return save();
+    if (act === 'copyurl') return copy(A.publicLink(D().slug));
+    if (act === 'dev') { S.device = b.dataset.d; document.getElementById('stage').className = 'pvstage ' + S.device; document.querySelectorAll('[data-act=dev]').forEach((x) => x.classList.toggle('pri', x.dataset.d === S.device)); return; }
+    if (act === 'upload') return upload((url) => { D()[b.dataset.target] = url; document.querySelector(`[data-k=${b.dataset.target}]`).value = url; if (b.dataset.target === 'video_url') document.getElementById('vinfo').innerHTML = videoInfo(A.videoEmbed(url)); else document.getElementById('coverimg').src = url; markDirty(); });
+    if (act === 'additem') { D().items.push({ id: A.uid(), name: '', description: '', qty: 1, unit: '', unit_price: 0, optional: false, default_on: true }); renderItems(); return markDirty(); }
+    if (['itup', 'itdn', 'itdel'].includes(act)) {
+      const i = +b.closest('.it').dataset.i, it = D().items;
+      if (act === 'itdel') it.splice(i, 1); else { const j = act === 'itup' ? i - 1 : i + 1; [it[i], it[j]] = [it[j], it[i]]; }
+      renderItems(); return markDirty();
+    }
+
+    /* arena */
+    const a = S.arena, ix = b.closest('[data-i]') ? +b.closest('[data-i]').dataset.i : -1;
+    if (act === 'savearena') return guard(async () => { await A.store.saveArena(a); toast('Dados da arena salvos'); });
+    if (act === 'spadd') { a.specs.push({ label: '', value: '' }); return renderArena(); }
+    if (act === 'spdel') { a.specs.splice(ix, 1); return renderArena(); }
+    if (act === 'hladd') { a.highlights.push(''); return renderArena(); }
+    if (act === 'hldel') { a.highlights.splice(ix, 1); return renderArena(); }
+    if (act === 'gdel') { a.gallery.splice(ix, 1); return renderArena(); }
+    if (act === 'gadd') return upload((url) => { a.gallery.push(url); renderArena(); });
+    if (act === 'pdel') { if (!confirm('Remover o acesso de ' + b.dataset.e + '?')) return; return guard(async () => { await A.store.removePartner(b.dataset.e); renderTeam(); }); }
+  });
+
+  addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 's' && S.view === 'edit') { e.preventDefault(); save(); } });
+  addEventListener('beforeunload', (e) => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+  boot();
+})();
+</script>
+</body>
+</html>
