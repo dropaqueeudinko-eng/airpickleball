@@ -347,6 +347,21 @@ footer a{text-decoration:none;font-weight:600;color:#fff}
     parent.postMessage({ airPreviewReady: true }, location.origin);
     return;
   }
+  if (!A.store && slug === 'exemplo') {
+    // Proposta de exemplo (somente visualização) enquanto o banco não está conectado
+    const b = A.blankProposal();
+    data = { arena: A.DEFAULT_ARENA, proposal: Object.assign(b, {
+      status: 'published', client_name: 'Nome do Cliente', client_company: 'Empresa Exemplo', title: 'Proposta de exemplo',
+      message: 'Esta é uma proposta de EXEMPLO para você ver como o cliente recebe o link. Aqui entram a sua mensagem, o vídeo, os dados da arena e o orçamento.',
+      valid_until: '2027-12-31', show_arena: true,
+      items: [
+        { id: 'a', name: 'Locação de quadra', description: 'Quadra oficial coberta', qty: 4, unit: 'horas', unit_price: 100, optional: false, default_on: true },
+        { id: 'b', name: 'Aula com instrutor', description: 'Item opcional — clique para ligar/desligar', qty: 1, unit: 'aula', unit_price: 200, optional: true, default_on: false }
+      ],
+      terms: 'Valores e condições ilustrativos.'
+    }) };
+    return render();
+  }
   if (!A.store) return stateScreen('Sistema em configuração', 'O sistema de propostas ainda não foi conectado ao banco de dados.');
   if (!slug) return stateScreen('Link incompleto', 'Confira se o endereço da proposta foi copiado por inteiro.');
   try {
