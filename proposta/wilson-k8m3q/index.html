@@ -133,6 +133,46 @@ h2.d{font-size:clamp(2.5rem,6.2vw,4.4rem);margin:14px 0 14px}
 .pie .o::after{content:attr(data-v);display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:var(--dark);font:400 1.7rem 'Bebas Neue';letter-spacing:.03em}
 .pie p{font-size:14.5px;color:var(--muted);line-height:1.45}.pie p b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
 
+
+/* documentário */
+.doc{background:#000;position:relative;overflow:hidden}
+.doc::before,.doc::after{content:"";position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(255,255,255,.14) 14px 34px,transparent 34px 48px);-webkit-mask:linear-gradient(#000,#000);opacity:.9}
+.doc::before{top:14px}.doc::after{bottom:14px}
+.doc .glow{position:absolute;inset:0;background:radial-gradient(700px 420px at 85% 10%,rgba(224,32,32,.28),transparent 70%),radial-gradient(800px 500px at 0% 90%,rgba(34,85,204,.35),transparent 70%);pointer-events:none}
+.doc .wrap{position:relative}
+.doc h2.d{font-size:clamp(2.8rem,7.5vw,5.8rem)}
+.doc h2 em{font-style:normal;color:var(--red)}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:38px 0 0;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:rgba(255,255,255,.04)}
+.dstats div{padding:clamp(18px,3vw,30px);border-right:1px solid var(--line)}.dstats div:last-child{border:0}
+.dstats b{display:block;font:400 clamp(3rem,8vw,5.6rem)/1 'Bebas Neue'}
+.dstats span{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.dgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,4vw,56px);margin-top:46px;align-items:start}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr}}
+.dgrid p{color:var(--muted);font-size:1.05rem;margin-bottom:16px}.dgrid p b{color:#fff}
+.brasil{border-radius:26px;padding:clamp(24px,3.4vw,38px);background:linear-gradient(150deg,rgba(34,85,204,.55),rgba(11,23,64,.9));border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 90px -40px rgba(34,85,204,.8)}
+.brasil .fl{font-size:2.2rem}
+.brasil h3{font:400 clamp(2rem,4vw,2.8rem)/1 'Bebas Neue';letter-spacing:.03em;text-transform:uppercase;margin:6px 0 12px}
+.brasil p{color:rgba(255,255,255,.82);font-size:1.02rem;margin:0}
+.brasil .on{margin-top:18px;display:inline-flex;gap:10px;align-items:center;padding:9px 16px;border-radius:100px;background:rgba(224,32,32,.2);border:1px solid rgba(224,32,32,.6);font-size:12.5px;font-weight:700;letter-spacing:.04em}
+.brasil .on i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px rgba(224,32,32,.3)}
+.dest{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.dest span{padding:7px 13px;border-radius:100px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:12.5px;font-weight:600}
+.dest span.br{border-color:rgba(224,32,32,.7);background:rgba(224,32,32,.18)}
+.goal{margin-top:46px;display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,44px);align-items:center;padding:clamp(24px,4vw,44px);border-radius:28px;background:linear-gradient(120deg,rgba(224,32,32,.22),rgba(255,255,255,.04));border:1px solid rgba(224,32,32,.45)}
+.goal .n{font:400 clamp(3.4rem,9vw,7rem)/.9 'Bebas Neue';color:#fff;text-shadow:0 0 60px rgba(224,32,32,.8)}
+.goal h3{font:400 clamp(1.8rem,3.6vw,2.6rem)/1.05 'Bebas Neue';letter-spacing:.03em;text-transform:uppercase;margin-bottom:8px}
+.goal p{color:var(--muted)}
+@media(max-width:640px){.goal{grid-template-columns:1fr}}
+.dval{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:14px}
+.dv{padding:26px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:.25s}
+.dv:hover{transform:translateY(-4px);border-color:rgba(91,140,255,.6)}
+.dv .ic{font-size:26px;margin-bottom:10px}
+.dv h4{font-size:16.5px;margin-bottom:6px}.dv p{font-size:14.5px;color:var(--muted)}
+.dq{margin:46px auto 0;max-width:820px;text-align:center}
+.dq blockquote{font:400 clamp(1.8rem,4.4vw,3rem)/1.08 'Bebas Neue';letter-spacing:.02em;text-transform:uppercase}
+.dq cite{display:block;margin-top:14px;font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue2);font-weight:700}
+.dcta{margin-top:34px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
 /* por que Wilson */
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:38px}
 .w{padding:28px;border-radius:var(--r);background:#fff;border:1px solid #e0e7f7;box-shadow:0 18px 50px -30px rgba(11,23,64,.35);transition:.25s}
@@ -162,7 +202,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 <body>
 
 <header class="top" id="top"><img src="/public/logo.png" alt="AIR Pickleball Academy">
-  <nav><a href="#air">A Air</a><a href="#comunidade">Comunidade</a><a href="#recorrencia">Recorrência</a><a href="#eventos">2027</a><a href="#instagram">Redes</a><a href="#wilson">Parceria</a></nav>
+  <nav><a href="#air">A Air</a><a href="#comunidade">Comunidade</a><a href="#recorrencia">Recorrência</a><a href="#eventos">2027</a><a href="#instagram">Redes</a><a href="#documentario">Documentário</a><a href="#wilson">Parceria</a></nav>
 </header>
 
 <!-- HERO -->
@@ -260,6 +300,46 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
     <div class="pie rv"><div class="o" data-v="62%" style="--p:62%"></div><p><b>Mulheres</b>62% mulheres e 38% homens</p></div>
     <div class="pie rv"><div class="o" data-v="18h" style="--p:100%;--c:#1fa855"></div><p><b>Das 18h às 21h</b>Picos de atividade do público</p></div>
   </div>
+</div></section>
+
+<!-- DOCUMENTÁRIO -->
+<section class="doc" id="documentario" style="padding-block:clamp(80px,11vw,132px)"><div class="glow"></div><div class="wrap">
+  <div class="rv"><span class="tag">Projeto audiovisual · O Esporte Invisível</span>
+  <h2 class="d">A Air é a <em>arena</em> do documentário</h2>
+  <p class="lead">A Air Pickleball Academy é <b>apoiadora de “O Esporte Invisível”</b>, um documentário original gravado em 22 países. No episódio do Brasil, as entrevistas serão gravadas na quadra da Air.</p></div>
+
+  <div class="dstats rv">
+    <div><b data-n="22">0</b><span>países na jornada</span></div>
+    <div><b data-n="1">0</b><span>ano de rodagem</span></div>
+    <div><b data-n="8">0</b><span>países já filmados</span></div>
+  </div>
+
+  <div class="dgrid">
+    <div class="rv">
+      <p><b>O esporte é só o pretexto.</b> O filme, dirigido por Magno Reis, percorre o mundo atrás de histórias reais sobre comunidade, recomeço e pertencimento, com o pickleball como ponto de encontro.</p>
+      <p>É uma produção autoral independente, com presença editorial: a marca entra na narrativa, não em um intervalo comercial.</p>
+      <div class="dest"><span class="br">🇧🇷 Brasil · Air</span><span>🇵🇹 Portugal</span><span>🇪🇸 Espanha</span><span>🇸🇮 Eslovênia</span><span>🇮🇹 Itália</span><span>🇻🇳 Vietnã</span><span>🇨🇴 Colômbia</span><span>🇰🇾 Ilhas Cayman</span></div>
+    </div>
+    <div class="brasil rv">
+      <div class="fl">🇧🇷</div><h3>Episódio Brasil, gravado na Air</h3>
+      <p>As entrevistas do episódio brasileiro acontecem na quadra da Air, em São Paulo. É na nossa arena que a história do pickleball no Brasil é contada para o mundo.</p>
+      <div class="on"><i></i> Cenário oficial do episódio Brasil</div>
+    </div>
+  </div>
+
+  <div class="goal rv"><div class="n">Netflix</div>
+    <div><h3>O maior objetivo: levar o esporte invisível ao streaming</h3>
+    <p>A meta do projeto é chegar à Netflix. Estar dentro dessa história, desde as gravações, é estar ao lado do esporte quando ele chegar às grandes telas.</p></div></div>
+
+  <div class="dval">
+    <div class="dv rv"><div class="ic">🎬</div><h4>Visibilidade com qualidade</h4><p>Produção cinematográfica que apresenta o pickleball ao grande público, em vez de publicidade comum.</p></div>
+    <div class="dv rv"><div class="ic">🏟️</div><h4>A arena em cena</h4><p>A quadra da Air é o cenário das entrevistas do Brasil. A marca parceira pode estar presente no ambiente em que a história é gravada.</p></div>
+    <div class="dv rv"><div class="ic">🌍</div><h4>Alcance em 22 países</h4><p>Conteúdo gerado em cada etapa da jornada, para redes e imprensa local.</p></div>
+    <div class="dv rv"><div class="ic">🎞️</div><h4>Bastidores exclusivos</h4><p>Acesso antecipado a cortes, fotos e making-of para uso institucional da marca.</p></div>
+  </div>
+
+  <div class="dq rv"><blockquote>“Eu vou fazer um filme que até a Netflix vai querer assistir.”</blockquote><cite>Magno Reis · diretor</cite></div>
+  <div class="dcta no-print rv"><a class="btn red" href="https://oesporteinvisivel.com" target="_blank" rel="noopener">Conhecer o documentário</a></div>
 </div></section>
 
 <!-- POR QUE WILSON -->
