@@ -50,7 +50,7 @@
     maps_url: 'https://www.google.com/maps/place/Air+Pickleball+Academy/@-23.6145794,-46.6300375,17z',
     whatsapp: '5511910148889',
     contact_name: 'Equipe AIR',
-    instagram: 'airpickleballacademy',
+    instagram: 'air.pickleball',
     specs: [
       { label: 'Quadras oficiais cobertas', value: '4' },
       { label: 'Bar & lounge', value: 'Sim' },
