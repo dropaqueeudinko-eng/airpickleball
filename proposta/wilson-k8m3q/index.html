@@ -182,6 +182,25 @@ h2.d{font-size:clamp(2.5rem,6.2vw,4.4rem);margin:14px 0 14px}
 .w p{font-size:15px;color:#51608f}
 
 
+
+/* franquias */
+.fr{background:linear-gradient(180deg,#000,#0b1740 40%,#122060)}
+.fr h2 em{font-style:normal;color:var(--red)}
+.frflow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;margin-top:42px}
+@media(max-width:900px){.frflow{grid-template-columns:1fr}.frflow .ar{transform:rotate(90deg);justify-self:center}}
+.node{padding:26px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-align:center}
+.node.hl{background:linear-gradient(150deg,rgba(34,85,204,.6),rgba(11,23,64,.9));border-color:rgba(255,255,255,.22);box-shadow:0 40px 80px -40px rgba(34,85,204,.9)}
+.node small{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue2)}
+.node b{display:block;font:400 clamp(1.8rem,3.2vw,2.4rem)/1.05 'Bebas Neue';letter-spacing:.03em;text-transform:uppercase;margin:6px 0 8px}
+.node p{font-size:14px;color:var(--muted)}
+.node .w{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px;border-radius:100px;background:rgba(224,32,32,.22);border:1px solid rgba(224,32,32,.6);font-size:12px;font-weight:800;letter-spacing:.08em}
+.frflow .ar{font:400 2.6rem 'Bebas Neue';color:var(--red)}
+.frgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.frbig{margin-top:14px;padding:clamp(28px,5vw,54px);border-radius:30px;text-align:center;background:linear-gradient(120deg,rgba(224,32,32,.25),rgba(34,85,204,.3));border:1px solid rgba(255,255,255,.18)}
+.frbig h3{font:400 clamp(2.2rem,5.6vw,4.2rem)/1 'Bebas Neue';letter-spacing:.02em;text-transform:uppercase;max-width:20ch;margin:0 auto 12px}
+.frbig h3 em{font-style:normal;color:var(--red)}
+.frbig p{color:var(--muted);max-width:60ch;margin:auto;font-size:1.05rem}
+
 /* investimento */
 .inv{background:linear-gradient(180deg,var(--dark),#0e1d55 55%,var(--dark))}
 .invgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(22px,4vw,48px);margin-top:40px;align-items:stretch}
@@ -239,7 +258,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 <body>
 
 <header class="top" id="top"><img src="/public/logo.png" alt="AIR Pickleball Academy">
-  <nav><a href="#air">A Air</a><a href="#comunidade">Comunidade</a><a href="#recorrencia">Recorrência</a><a href="#eventos">2027</a><a href="#instagram">Redes</a><a href="#documentario">Documentário</a><a href="#investimento">Investimento</a><a href="#wilson">Parceria</a></nav>
+  <nav><a href="#air">A Air</a><a href="#comunidade">Comunidade</a><a href="#recorrencia">Recorrência</a><a href="#eventos">2027</a><a href="#instagram">Redes</a><a href="#documentario">Documentário</a><a href="#franquias">Franquias</a><a href="#investimento">Investimento</a><a href="#wilson">Parceria</a></nav>
 </header>
 
 <!-- HERO -->
@@ -379,6 +398,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
   <div class="dcta no-print rv"><a class="btn red" href="https://oesporteinvisivel.com" target="_blank" rel="noopener">Conhecer o documentário</a></div>
 </div></section>
 
+<!-- FRANQUIAS -->
+<section class="fr" id="franquias"><div class="wrap">
+  <div class="rv"><span class="tag">Modelo de negócio · Expansão</span>
+  <h2 class="d">Um modelo pensado para <em>multiplicar</em></h2>
+  <p class="lead">O modelo de negócio da Air foi pensado desde o início para a <b style="color:#fff">venda de franquias</b>, e já existem pessoas interessadas em abrir uma arena Air.</p></div>
+
+  <div class="frflow">
+    <div class="node hl rv"><small>Hoje</small><b>Air · Vila da Saúde</b><p>A arena-modelo, em São Paulo, com a metodologia, a comunidade e o cenário do documentário.</p><span class="w">🤝 Com a Wilson</span></div>
+    <div class="ar">→</div>
+    <div class="node rv"><small>Próximo passo</small><b>Franquias Air</b><p>Novas arenas seguindo o mesmo padrão de qualidade, com interessados já em conversa.</p><span class="w">🤝 Com a Wilson</span></div>
+    <div class="ar">→</div>
+    <div class="node rv"><small>Visão</small><b>Rede de arenas</b><p>Uma rede de arenas de pickleball que leva a marca a novas cidades.</p><span class="w">🤝 Com a Wilson</span></div>
+  </div>
+
+  <div class="frgrid">
+    <div class="dv rv"><div class="ic">🏢</div><h4>Pensado para franquia</h4><p>Operação, metodologia e identidade visual estruturadas para serem replicadas em outras arenas.</p></div>
+    <div class="dv rv"><div class="ic">🙋</div><h4>Já temos interessados</h4><p>Há pessoas interessadas em abrir uma franquia Air. Entrar agora é entrar antes da expansão.</p></div>
+    <div class="dv rv"><div class="ic">🛍️</div><h4>Cada arena, um ponto de venda</h4><p>Cada nova unidade é mais uma quadra onde professores indicam, e alunos compram, o equipamento da marca.</p></div>
+  </div>
+
+  <div class="frbig rv"><h3>Cada franquia vendida nasce <em>junto com a Wilson</em></h3>
+    <p>A ideia é que a Wilson esteja ao nosso lado em cada nova arena Air, levando a parceria da arena-modelo para todas as unidades da rede. O formato pode ser desenhado em conjunto.</p></div>
+</div></section>
+
 <!-- POR QUE WILSON -->
 <section class="light" id="wilson"><div class="wrap">
   <div class="rv"><span class="tag">Por que a Air para a Wilson</span><h2 class="d">A marca nas mãos de quase 280 jogadores por mês</h2>
@@ -408,7 +451,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
       <div class="gv rv"><div class="ic">🎟️</div><h4>Cortesias Wilson</h4><p>Acesso à arena para funcionários e atletas da Wilson.</p></div>
       <div class="gv rv"><div class="ic">🛍️</div><h4>Venda de materiais Wilson</h4><p>Raquetes, tênis e outros produtos Wilson à venda para uma comunidade que compra o que os professores indicam.</p></div>
       <div class="gv rv"><div class="ic">🎨</div><h4>Identidade visual completa</h4><p>Toda a identidade visual Wilson aplicada nas quadras e nos ambientes da arena.</p></div>
-      <div class="gv rv"><div class="ic">🤝</div><h4>Parceria sob medida</h4><p>O formato é flexível e pode ser ajustado junto com a Wilson.</p></div>
+      <div class="gv rv"><div class="ic">🤝</div><h4>Parceria sob medida</h4><p>O formato é flexível, inclusive para a expansão das franquias, e pode ser ajustado junto com a Wilson.</p></div>
     </div>
   </div>
 
