@@ -181,6 +181,43 @@ h2.d{font-size:clamp(2.5rem,6.2vw,4.4rem);margin:14px 0 14px}
 .w h3{font-size:18px;margin:6px 0 8px;color:var(--dark);line-height:1.3}
 .w p{font-size:15px;color:#51608f}
 
+
+/* investimento */
+.inv{background:linear-gradient(180deg,var(--dark),#0e1d55 55%,var(--dark))}
+.invgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(22px,4vw,48px);margin-top:40px;align-items:stretch}
+@media(max-width:940px){.invgrid{grid-template-columns:1fr}}
+.price{position:relative;border-radius:30px;padding:clamp(28px,4vw,44px);background:linear-gradient(150deg,#2f63e6,var(--blue) 45%,#17308a);box-shadow:0 50px 100px -40px rgba(34,85,204,.9);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.price::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.price small{font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.price b{display:block;white-space:nowrap;font:400 clamp(3.2rem,6.4vw,5.4rem)/.95 'Bebas Neue';letter-spacing:.01em;margin:10px 0 2px;position:relative}
+.price .per{font-size:1.15rem;font-weight:300;position:relative}
+.price .per b{display:inline;font:700 1.15rem 'Inter';margin:0}
+.price hr{border:0;height:1px;background:rgba(255,255,255,.28);margin:24px 0}
+.price ul{list-style:none;display:grid;gap:10px;font-size:14.5px;position:relative}
+.price li::before{content:"✓";margin-right:10px;font-weight:800;color:#8fffbd}
+.give{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gv{padding:24px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:.25s}
+.gv:hover{transform:translateY(-4px);border-color:rgba(91,140,255,.6)}
+.gv .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),#17308a);font-size:21px;margin-bottom:14px}
+.gv h4{font-size:16.5px;margin-bottom:6px}.gv p{font-size:14.5px;color:var(--muted)}
+.full{position:relative;margin-top:14px;border-radius:30px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;background:#000 url('/public/wilson-arena.jpg') center 40%/cover;border:1px solid var(--line)}
+.full::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92) 0,rgba(0,0,0,.55) 45%,rgba(0,0,0,.1) 100%)}
+.full>div{position:relative;padding:clamp(24px,4vw,46px);max-width:760px}
+.full .k{display:inline-block;margin-bottom:10px;padding:7px 14px;border-radius:100px;background:var(--red);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.full h3{font:400 clamp(2.6rem,7vw,5.2rem)/.95 'Bebas Neue';letter-spacing:.02em;text-transform:uppercase}
+.full h3 em{font-style:normal;color:var(--red)}
+.full p{margin-top:12px;color:rgba(255,255,255,.82);font-size:1.05rem;max-width:56ch}
+.open{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.open{grid-template-columns:1fr}}
+.open .card h4{font:400 2rem/1 'Bebas Neue';letter-spacing:.03em;text-transform:uppercase;margin-bottom:10px}
+.open .card p{color:var(--muted);font-size:15px}
+.steps{display:grid;gap:14px;margin-top:6px}
+.steps div{display:flex;gap:14px;align-items:flex-start;font-size:15px}
+.steps>div>div{display:block}
+.steps i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);display:grid;place-items:center;font:700 13px 'Inter';font-style:normal}
+.steps span{color:var(--muted);display:block;font-size:13.5px}
+.invnote{margin-top:22px;font-size:13px;color:var(--faint);text-align:center}
+
 /* frases */
 .quotes{background:#000;text-align:center}
 .q{max-width:900px;margin:0 auto;display:grid;gap:clamp(26px,5vw,48px)}
@@ -202,7 +239,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 <body>
 
 <header class="top" id="top"><img src="/public/logo.png" alt="AIR Pickleball Academy">
-  <nav><a href="#air">A Air</a><a href="#comunidade">Comunidade</a><a href="#recorrencia">Recorrência</a><a href="#eventos">2027</a><a href="#instagram">Redes</a><a href="#documentario">Documentário</a><a href="#wilson">Parceria</a></nav>
+  <nav><a href="#air">A Air</a><a href="#comunidade">Comunidade</a><a href="#recorrencia">Recorrência</a><a href="#eventos">2027</a><a href="#instagram">Redes</a><a href="#documentario">Documentário</a><a href="#investimento">Investimento</a><a href="#wilson">Parceria</a></nav>
 </header>
 
 <!-- HERO -->
@@ -356,6 +393,39 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
   </div>
 </div></section>
 
+<!-- INVESTIMENTO -->
+<section class="inv" id="investimento"><div class="wrap">
+  <div class="rv"><span class="tag">Investimento</span><h2 class="d">Tornar a Air a primeira arena 100% Wilson do Brasil</h2>
+  <p class="lead">Uma parceria para mostrar a todo o Brasil, <b style="color:#fff">em primeira mão</b>, a integração da Wilson neste universo, dentro da arena que está no centro do documentário.</p></div>
+
+  <div class="invgrid">
+    <div class="price rv"><small>Investimento proposto</small>
+      <b data-n="10000" data-pre="R$ ">R$ 10.000</b><div class="per">por <b>mês</b></div><hr>
+      <ul><li>Estreia nacional da integração Wilson</li><li>Espaço exclusivo para gravações</li><li>Cortesias para equipe e atletas Wilson</li><li>Venda de produtos Wilson na arena</li><li>Identidade visual Wilson na arena</li></ul></div>
+    <div class="give">
+      <div class="gv rv"><div class="ic">📺</div><h4>Primeira mão, para o Brasil</h4><p>A integração da Wilson ao universo do documentário apresentada a todo o Brasil, em primeira mão.</p></div>
+      <div class="gv rv"><div class="ic">🎥</div><h4>Espaço exclusivo para gravações</h4><p>Um espaço da arena dedicado à Wilson para gravações e produção de conteúdo.</p></div>
+      <div class="gv rv"><div class="ic">🎟️</div><h4>Cortesias Wilson</h4><p>Acesso à arena para funcionários e atletas da Wilson.</p></div>
+      <div class="gv rv"><div class="ic">🛍️</div><h4>Venda de materiais Wilson</h4><p>Raquetes, tênis e outros produtos Wilson à venda para uma comunidade que compra o que os professores indicam.</p></div>
+      <div class="gv rv"><div class="ic">🎨</div><h4>Identidade visual completa</h4><p>Toda a identidade visual Wilson aplicada nas quadras e nos ambientes da arena.</p></div>
+      <div class="gv rv"><div class="ic">🤝</div><h4>Parceria sob medida</h4><p>O formato é flexível e pode ser ajustado junto com a Wilson.</p></div>
+    </div>
+  </div>
+
+  <div class="full rv"><div><span class="k">Marco inédito</span><h3>A primeira arena de pickleball do Brasil <em>100% Wilson</em></h3>
+    <p>Quadras, ambientes, produtos e conteúdo: a marca presente em toda a experiência do jogador, e no cenário do episódio Brasil do documentário.</p></div></div>
+
+  <div class="open">
+    <div class="card rv"><h4>Estamos abertos a novas propostas</h4><p>O valor de R$ 10 mil por mês é o ponto de partida da conversa. Prazo, formato e contrapartidas podem ser ajustados para o que fizer mais sentido para a Wilson.</p></div>
+    <div class="card rv"><h4>Próximo passo</h4><div class="steps">
+      <div><i>1</i><div><b>Reunião de alinhamento</b><span>Apresentamos a arena, o documentário e ouvimos os objetivos da Wilson.</span></div></div>
+      <div><i>2</i><div><b>Ajustes da proposta</b><span>Adequamos escopo, prazo e investimento juntos.</span></div></div>
+      <div><i>3</i><div><b>Início da parceria</b><span>Começamos a transformar a Air em arena Wilson.</span></div></div></div></div>
+  </div>
+  <div class="no-print rv" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:34px"><a class="btn red" href="https://wa.me/5511910148889?text=Ol%C3%A1!%20Vi%20a%20proposta%20Air%20%C3%97%20Wilson%20e%20gostaria%20de%20agendar%20uma%20reuni%C3%A3o%20de%20alinhamento." target="_blank" rel="noopener">Agendar reunião de alinhamento</a></div>
+  <p class="invnote">Valor mensal proposto. Prazo e condições a definir em reunião de alinhamento.</p>
+</div></section>
+
 <!-- FRASES -->
 <section class="quotes"><div class="wrap q">
   <blockquote class="rv">“Mais de <em>230 jogadores</em> treinam na Air todos os meses.”</blockquote><hr>
@@ -366,7 +436,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 <!-- CTA -->
 <section class="cta"><div class="wrap rv">
   <span class="tag">Próximo passo</span><h2 class="d">Vamos jogar juntos?</h2>
-  <p class="lead">Entrar agora é entrar antes da expansão. Vamos conversar sobre como a Wilson pode estar em cada quadra da Air.</p>
+  <p class="lead">Entrar agora é entrar antes da expansão. Vamos marcar uma reunião de alinhamento para falar sobre como a Wilson pode estar em cada quadra da Air.</p>
   <div class="row no-print"><a class="btn red" href="https://wa.me/5511910148889?text=Ol%C3%A1!%20Vi%20a%20proposta%20de%20parceria%20Air%20%C3%97%20Wilson%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">Falar no WhatsApp</a><a class="btn gh" href="https://instagram.com/airpickleballacademy" target="_blank" rel="noopener">@airpickleballacademy</a></div>
 </div></section>
 
