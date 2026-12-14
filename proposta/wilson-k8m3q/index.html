@@ -496,8 +496,11 @@ function count(el){const to=+el.dataset.n,pre=el.dataset.pre||'',suf=el.dataset.
 // revelar
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('in');
   t.querySelectorAll('[data-n]').forEach(count);if(t.dataset.n)count(t);
-  t.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(t)}),{threshold:.15});
+  t.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(t)}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+// garantia: se o observador falhar (navegadores embutidos, rolagem muito rápida), revela o que já passou pela tela
+function sweep(){document.querySelectorAll('.rv:not(.in)').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.94){e.classList.add('in');e.querySelectorAll('[data-n]').forEach(count);if(e.dataset.n)count(e);e.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')}})}
+addEventListener('scroll',sweep,{passive:true});addEventListener('resize',sweep);setTimeout(sweep,1200);
 addEventListener('beforeprint',()=>{document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('[data-n]').forEach(e=>e.innerHTML=(e.dataset.pre||'')+nf.format(+e.dataset.n)+(e.dataset.suf||''));document.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')});
 </script>
 </body>
