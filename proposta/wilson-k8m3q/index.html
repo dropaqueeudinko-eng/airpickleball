@@ -38,9 +38,10 @@ h2.d{font-size:clamp(2.5rem,6.2vw,4.4rem);margin:14px 0 14px}
 @media(max-width:900px){.top nav{display:none}}
 
 /* hero */
-.hero{min-height:100svh;display:flex;align-items:flex-end;padding:130px 0 clamp(40px,7vh,80px);background:var(--dark) url('/public/quadra.jpg') center/cover;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,23,64,.6),rgba(11,23,64,.4) 30%,rgba(11,23,64,.97) 100%),linear-gradient(110deg,rgba(11,23,64,.85),rgba(34,85,204,.25))}
-.hero .wrap{position:relative;width:100%}
+.hero{display:block;padding:0 0 clamp(40px,7vh,72px);background:var(--dark);overflow:hidden}
+.hero-img{position:relative;height:clamp(300px,64vh,720px);background:var(--dark) url('/public/wilson-arena.jpg') center 42%/cover}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,23,64,.75) 0,rgba(11,23,64,0) 18%,rgba(11,23,64,0) 70%,var(--dark) 100%)}
+.hero .wrap{position:relative;width:100%;margin-top:clamp(-70px,-6vh,-20px)}
 .x{display:flex;align-items:center;gap:clamp(14px,3vw,30px);margin:20px 0 22px;flex-wrap:wrap}
 .x h1{font-size:clamp(3.6rem,12vw,9.4rem)}
 .x i{font-style:normal;font-family:'Bebas Neue';font-size:clamp(2rem,5vw,4rem);color:var(--red)}
@@ -165,7 +166,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 </header>
 
 <!-- HERO -->
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="hero-img" role="img" aria-label="Arena da Air Pickleball Academy com a identidade Wilson"></div><div class="wrap">
   <span class="tag">Proposta de parceria · Dezembro de 2026</span>
   <div class="x"><h1 class="d">Air</h1><i>×</i><h1 class="d">Wilson</h1></div>
   <p class="sub">Quase <b>280 jogadores por mês</b> em São Paulo. Mais de <b>230 voltam mês a mês.</b></p>
